@@ -27,6 +27,12 @@ Website: https://nearshorenavigator.com
 
 ## Core Guides (Authoritative)
 
+- [Contract Manufacturing vs. Shelter vs. Standalone S.A. de C.V. in Mexico (2027)](https://nearshorenavigator.com/en/insights/contract-manufacturing-vs-shelter-vs-standalone-mexico-2027): CFO break-even headcount model (25–150+ operators), 5-year TCO, CapEx requirements, LFT Art. 41 exit clauses, and blind 3-provider RFP scorecard.
+
+- [Baja California Industrial Lease Negotiation & NNN Redlines (2027)](https://nearshorenavigator.com/en/insights/baja-industrial-lease-negotiation-nnn-redlines-2027): Negotiating Tijuana and Mexicali Class A NNN leases in a tenant's market — TI allowances, free-rent concessions, CFE kVA energization guarantees, USD CPI caps, and independent tenant representation.
+
+- [Mexico Manufacturing Turnover, Severance & 2027 Wage Inflation Guide](https://nearshorenavigator.com/en/insights/mexico-manufacturing-labor-turnover-2027-wage-inflation): Regional 2027 daily wage and attrition benchmarks (87.8% replacement hiring, +6% production wage inflation), statutory liquidación severance math, and tax-advantaged retention perk ROI (vales de despensa, fondo de ahorro).
+
 - [PROSEC & Rule 8 (Regla Octava) in Mexico (2026–2027): Tariff Strategy & IMMEX Article 63-A Guide](https://nearshorenavigator.com/en/insights/prosec-regla-octava-mexico-tariff-strategy-2026-2027): How Mexico's 24 PROSEC sectors (0%–5% IGI) and Secretaría de Economía Rule 8 permits (0% under TIGIE Heading 98.02) offset permanent 2026 LIGIE 5%–50% non-FTA tariff hikes and neutralize the USMCA Art. 2.5 / Customs Law Art. 63-A IMMEX duty-deferral trap.
 
 - [Mexico's 40-Hour Workweek Reform (2027–2030): Manufacturing Shift Costs, Overtime Caps & MXN $586,550 STPS Fine Guide](https://nearshorenavigator.com/en/insights/mexico-40-hour-workweek-2027-manufacturing-compliance-cost-guide): Statutory phase-in (46h in 2027 to 40h in 2030), expanded double-pay overtime caps (9h to 12h), LFT Art. 132 Frac. XXXIV electronic timekeeping fines (250–5,000 UMA per worker, rising Feb 1, 2027), and shift restructuring levers.
