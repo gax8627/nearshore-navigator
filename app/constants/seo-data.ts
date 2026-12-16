@@ -756,8 +756,8 @@ export const LOCATIONS: Location[] = [
     serviceHowItWorks: {
       "shelter-services": {
         title: "How Shelter Services Work in Querétaro",
-        seoTitle: "Shelter Services in Querétaro, Mexico | Aerospace IMMEX",
-        seoDescription: "Querétaro IMMEX shelter: Bombardier & Airbus ecosystem, AS9100/NADCAP certified, UNAQ talent pipeline. Safest state in Mexico. Free shelter match.",
+        seoTitle: "Querétaro Shelter Services (2026): Costs & Top Providers",
+        seoDescription: "Compare Querétaro IMMEX shelter companies. Launch in 30–60 days: $5.80/hr skilled labor, $0.55/sqft Class A parks & AS9100/ISO 13485 compliance.",
         content: [
           "Querétaro has firmly established itself as the undisputed aerospace capital of Mexico, representing a highly specialized and sophisticated industrial ecosystem that significantly differs from the high-volume automotive clusters found on the US border. For foreign manufacturers, particularly those in the aerospace, defense, and medical device sectors, Querétaro offers a unique value proposition where technical certification, skilled talent density, and engineering quality take precedence over immediate border proximity. Operating under a shelter service in Querétaro allows companies to leverage this AS9100 and NADCAP-rich environment with minimal administrative friction. The shelter provider acts as the legal and administrative foundation, handling all IMMEX compliance, human resources, and local tax requirements, while the manufacturer retains complete control over the specialized production processes and proprietary intellectual property.",
 
@@ -1025,8 +1025,8 @@ export const LOCATIONS: Location[] = [
     serviceHowItWorks: {
       "shelter-services": {
         title: "How Shelter Services Work in Hermosillo",
-        seoTitle: "Shelter Services in Hermosillo, Mexico | IMMEX 2026",
-        seoDescription: "Start in Hermosillo in 90 days via IMMEX shelter. $5.27/hr labor — 33% below border rates. Ford automotive ecosystem. Free vetted partner match.",
+        seoTitle: "Hermosillo Shelter Services: $5.27/hr Labor & Top Companies",
+        seoDescription: "Compare vetted Hermosillo shelter companies. Cut labor 33% vs. border ($5.27/hr) & launch IMMEX in 30–60 days near Ford & Port of Guaymas.",
         content: [
           "Hermosillo has emerged as a powerhouse of Mexican automotive manufacturing, anchored by the Ford Hermosillo Stamping and Assembly Plant, which is widely regarded as one of Ford's most modern and efficient assembly facilities globally. This massive industrial anchor is responsible for the production of high-demand vehicles like the Ford Maverick and the Bronco Sport, and it has directly catalyzed the development of a sophisticated Tier 1 and Tier 2 supplier ecosystem perfectly suited for shelter service integration. Operating under a shelter in Hermosillo allows foreign manufacturers to plug directly into this world-class automotive supply chain, leveraging the region's proven quality systems and trained industrial workforce while the shelter provider manages the intricate administrative, legal, and regulatory requirements of the IMMEX program.",
 

@@ -1,6 +1,5 @@
 import { getAlternateLanguages } from '@/app/constants/seo-config';
 import { Metadata } from 'next';
-import { getDictionary } from '@/app/i18n/get-dictionary';
 import CostCalculatorClient from './CostCalculatorClient';
 
 type Props = {
@@ -11,11 +10,14 @@ type Props = {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang } = await params;
-  const dict = await getDictionary(lang);
-  
+
   return {
-    title: dict.cost_calculator?.metaTitle || 'Baja California Manufacturing Cost Calculator | Nearshore Navigator',
-    description: dict.cost_calculator?.metaDesc || 'Estimate your fully-burdened manufacturing costs in Baja California vs. US domestic. Free interactive tool.',
+    title: { absolute: 'Mexico Manufacturing Cost Calculator (2026 Free Tool)' },
+    description: 'Model fully-burdened Mexico vs. US manufacturing costs in 30s: $5.27–$7.84/hr labor, Class A leases ($0.55–$0.85/sqft) & annual ROI. Free tool.',
+    openGraph: {
+      title: 'Mexico Manufacturing Cost Calculator (2026 Free Tool)',
+      description: 'Model fully-burdened Mexico vs. US manufacturing costs in 30s: $5.27–$7.84/hr labor, Class A leases ($0.55–$0.85/sqft) & annual ROI. Free tool.',
+    },
     alternates: {
       canonical: `https://nearshorenavigator.com/${lang}/tools/cost-calculator`,
       languages: getAlternateLanguages('/tools/cost-calculator')

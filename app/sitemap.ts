@@ -1,23 +1,42 @@
 import { MetadataRoute } from 'next'
 import { LOCATIONS } from '@/app/constants/seo-data'
-import { INDUSTRY_MATRIX } from '@/app/constants/city-industry-matrix'
-import { INDEXABLE_LOCALES, BASE_URL, TIER1_CITIES, hasRealContent } from '@/app/constants/seo-config'
+import { BASE_URL } from '@/app/constants/seo-config'
 import { getAllPosts } from '@/app/constants/blog-data'
 
 /**
- * SITEMAP GENERATOR — 2026-07 Dynamic Overhaul
+ * SITEMAP GENERATOR — Crawl-Budget & High-Intent Focus
  *
- * Submits indexable locales (en, es, de, ja).
- * Deprecated locales are excluded from sitemap.
+ * Strictly submits English (en) and Spanish (es) URLs, which generate
+ * 93.5% of all organic clicks in GSC. Excludes de/ja bloat and the
+ * programmatic city × industry matrix (320 zero-click URLs) so crawl
+ * budget and PageRank concentrate on core money pages, calculators,
+ * editorial insights, and primary city/service hubs.
  */
+
+export const dynamic = 'force-static';
+
+const SITEMAP_LOCALES = ['en', 'es'] as const;
+
+const CORE_MONEY_ROUTES = new Set([
+    '/tools/cost-calculator',
+    '/tools/mexico-40-hour-workweek-calculator',
+    '/tools/civa-audit-risk-calculator',
+    '/assessment',
+    '/services/shelter-services',
+    '/services/customs-brokerage',
+]);
+
+const FLAGSHIP_BLOG_SLUGS = new Set([
+    'top-10-shelter-companies-in-mexico-2026-matrix',
+]);
 
 export default function sitemap(): MetadataRoute.Sitemap {
     const routes: MetadataRoute.Sitemap = [];
-    const lastModified = new Date();
+    const lastModified = new Date('2026-11-23T00:00:00Z');
 
     const getAlternates = (path: string) => ({
         languages: Object.fromEntries([
-            ...INDEXABLE_LOCALES.map(l => [l, `${BASE_URL}/${l}${path}`]),
+            ...SITEMAP_LOCALES.map(l => [l, `${BASE_URL}/${l}${path}`]),
             ['x-default', `${BASE_URL}/en${path}`]
         ])
     });
@@ -58,15 +77,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ];
 
     /**
-     * 1b. EDITORIAL BLOG POSTS
-     * Only submitted for indexable blog locales (en, es, de, ja) where content is published.
-     * Prevents GSC "Excluded by 'noindex' tag" alerts on untranslated locales.
+     * 1b. EDITORIAL BLOG POSTS (en + es only)
      */
     const posts = getAllPosts();
-    const blogPaths = posts.map(post => `/insights/${post.slug}`);
+    const blogEntries = posts.map(post => {
+        const parsedDate = post.date ? new Date(post.date) : null;
+        const postLastModified = parsedDate && !Number.isNaN(parsedDate.getTime()) ? parsedDate : lastModified;
+        return {
+            slug: post.slug,
+            path: `/insights/${post.slug}`,
+            lastModified: postLastModified,
+        };
+    });
 
     /**
-     * 2. PROGRAMMATIC LOCATION PAGES
+     * 2. PRIMARY CITY & SERVICE HUB PAGES
+     * Note: Programmatic city × industry matrix routes are intentionally
+     * excluded from the sitemap to preserve crawl budget for high-intent pages.
      */
     const cityPaths: { path: string, priority: number, freq: 'daily' | 'weekly' | 'monthly' }[] = [];
     LOCATIONS.forEach(city => {
@@ -98,78 +125,52 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
 
     /**
-     * 3. INDUSTRY MATRIX — Tier 1 cities only
-     * Only submit industry vertical pages for cities with verified,
-     * non-placeholder content. This prevents GSC "Discovered - currently
-     * not indexed" accumulation from thin doorway pages.
-     */
-    const matrixPaths: { path: string, priority: number }[] = [];
-    INDUSTRY_MATRIX.forEach(entry => {
-        if (hasRealContent(entry)) {
-            matrixPaths.push({
-                path: `/locations/${entry.citySlug}/industries/${entry.industrySlug}`,
-                priority: 0.85,
-            });
-        }
-    });
-
-    /**
-     * GENERATOR — only en + es as primary <loc> entries
+     * 3. GENERATOR — strictly en + es as primary <loc> entries
      * Hreflang alternates cover en + es + x-default only.
      */
-    INDEXABLE_LOCALES.forEach(lang => {
-        // Build Static
+    SITEMAP_LOCALES.forEach(lang => {
+        // Build Static & Core Money Routes
         staticPaths.forEach(path => {
+            let priority = 0.7;
+            if (path === '') {
+                priority = 1.0;
+            } else if (CORE_MONEY_ROUTES.has(path)) {
+                priority = lang === 'en' ? 0.95 : 0.9;
+            } else if (path.startsWith('/services/')) {
+                priority = 0.9;
+            } else if (path === '/insights') {
+                priority = 0.85;
+            }
+
             routes.push({
                 url: `${BASE_URL}/${lang}${path}`,
                 lastModified,
                 changeFrequency: path === '' ? 'daily' : 'weekly',
-                priority: path === '' ? 1.0 : (path.startsWith('/services/') ? 0.9 : 0.7),
+                priority,
                 alternates: getAlternates(path)
             });
         });
         
-        // Build Cities
+        // Build Primary City & Service Hubs
         cityPaths.forEach(item => {
             routes.push({
                 url: `${BASE_URL}/${lang}${item.path}`,
                 lastModified,
-                changeFrequency: item.freq as any,
+                changeFrequency: item.freq,
                 priority: item.priority,
                 alternates: getAlternates(item.path)
             });
         });
 
-        // Build Industry Matrix (Tier 1 only)
-        matrixPaths.forEach(item => {
-            routes.push({
-                url: `${BASE_URL}/${lang}${item.path}`,
-                lastModified,
-                changeFrequency: 'weekly',
-                priority: item.priority,
-                alternates: getAlternates(item.path)
-            });
-        });
-    });
-
-    /**
-     * 4. BLOG POSTS (Only in locales where blogs are localized & indexable)
-     * Hardcoded to 'en', 'es', 'de', 'ja' so unlocalized locales never get submitted.
-     */
-    const BLOG_LOCALES = ['en', 'es', 'de', 'ja'] as const;
-    BLOG_LOCALES.forEach(lang => {
-        blogPaths.forEach(path => {
+        // Build Editorial Blog Posts (insights)
+        blogEntries.forEach(({ slug, path, lastModified: postLastModified }) => {
+            const priority = FLAGSHIP_BLOG_SLUGS.has(slug) ? 0.9 : 0.85;
             routes.push({
                 url: `${BASE_URL}/${lang}${path}`,
-                lastModified,
+                lastModified: postLastModified,
                 changeFrequency: 'weekly',
-                priority: 0.8,
-                alternates: {
-                    languages: Object.fromEntries([
-                        ...BLOG_LOCALES.map(l => [l, `${BASE_URL}/${l}${path}`]),
-                        ['x-default', `${BASE_URL}/en${path}`]
-                    ])
-                }
+                priority,
+                alternates: getAlternates(path)
             });
         });
     });

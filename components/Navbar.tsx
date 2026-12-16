@@ -48,6 +48,7 @@ export function Navbar() {
     };
 
     const serviceLinks = [
+        { name: t('services.shelter') || 'Mexico Shelter Services', href: `/${language}/services/shelter-services` },
         { name: t('services.real_estate'), href: `/${language}/services/industrial-real-estate-baja` },
         { name: t('services.contract'), href: `/${language}/services/contract-manufacturing-tijuana` },
         { name: t('services.logistics'), href: `/${language}/services/distribution-centers-tijuana` },
@@ -160,33 +161,31 @@ export function Navbar() {
                                 <ChevronDown className={cn("w-4 h-4 transition-transform", isServicesOpen && "rotate-180")} />
                             </button>
 
-                            <AnimatePresence>
-                                {isServicesOpen && (
-                                    <motion.div
-                                        initial={{ opacity: 0, y: 10 }}
-                                        animate={{ opacity: 1, y: 0 }}
-                                        exit={{ opacity: 0, y: 10 }}
-                                        transition={{ duration: 0.2 }}
-                                        className="absolute top-full left-0 mt-2 w-64 bg-white dark:bg-gray-900 rounded-xl shadow-xl border border-gray-100 dark:border-gray-800 py-2 overflow-hidden"
-                                    >
-                                        {serviceLinks.map((link) => (
-                                            <Link
-                                                key={link.href}
-                                                href={link.href}
-                                                onClick={() => setIsServicesOpen(false)}
-                                                className={cn(
-                                                    "block px-4 py-3 text-sm hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors",
-                                                    pathname === link.href
-                                                        ? "text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-900/20"
-                                                        : "text-gray-700 dark:text-gray-300"
-                                                )}
-                                            >
-                                                {link.name}
-                                            </Link>
-                                        ))}
-                                    </motion.div>
+                            <div
+                                aria-hidden={!isServicesOpen}
+                                className={cn(
+                                    "absolute top-full left-0 mt-2 w-64 bg-white dark:bg-gray-900 rounded-xl shadow-xl border border-gray-100 dark:border-gray-800 py-2 overflow-hidden transition-all duration-200",
+                                    isServicesOpen
+                                        ? "opacity-100 translate-y-0 pointer-events-auto visible"
+                                        : "opacity-0 translate-y-2 pointer-events-none invisible"
                                 )}
-                            </AnimatePresence>
+                            >
+                                {serviceLinks.map((link) => (
+                                    <Link
+                                        key={link.href}
+                                        href={link.href}
+                                        onClick={() => setIsServicesOpen(false)}
+                                        className={cn(
+                                            "block px-4 py-3 text-sm hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors",
+                                            pathname === link.href
+                                                ? "text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-900/20"
+                                                : "text-gray-700 dark:text-gray-300"
+                                        )}
+                                    >
+                                        {link.name}
+                                    </Link>
+                                ))}
+                            </div>
                         </div>
 
                         {/* Resources Dropdown */}
@@ -204,33 +203,31 @@ export function Navbar() {
                                 <ChevronDown className={cn("w-4 h-4 transition-transform", isResourcesOpen && "rotate-180")} />
                             </button>
 
-                            <AnimatePresence>
-                                {isResourcesOpen && (
-                                    <motion.div
-                                        initial={{ opacity: 0, y: 10 }}
-                                        animate={{ opacity: 1, y: 0 }}
-                                        exit={{ opacity: 0, y: 10 }}
-                                        transition={{ duration: 0.2 }}
-                                        className="absolute top-full left-0 mt-2 w-64 bg-white dark:bg-gray-900 rounded-xl shadow-xl border border-gray-100 dark:border-gray-800 py-2 overflow-hidden"
-                                    >
-                                        {resourceLinks.map((link) => (
-                                            <Link
-                                                key={link.href}
-                                                href={link.href}
-                                                onClick={() => setIsResourcesOpen(false)}
-                                                className={cn(
-                                                    "block px-4 py-3 text-sm hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors",
-                                                    pathname === link.href
-                                                        ? "text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-900/20"
-                                                        : "text-gray-700 dark:text-gray-300"
-                                                )}
-                                            >
-                                                {link.name}
-                                            </Link>
-                                        ))}
-                                    </motion.div>
+                            <div
+                                aria-hidden={!isResourcesOpen}
+                                className={cn(
+                                    "absolute top-full left-0 mt-2 w-64 bg-white dark:bg-gray-900 rounded-xl shadow-xl border border-gray-100 dark:border-gray-800 py-2 overflow-hidden transition-all duration-200",
+                                    isResourcesOpen
+                                        ? "opacity-100 translate-y-0 pointer-events-auto visible"
+                                        : "opacity-0 translate-y-2 pointer-events-none invisible"
                                 )}
-                            </AnimatePresence>
+                            >
+                                {resourceLinks.map((link) => (
+                                    <Link
+                                        key={link.href}
+                                        href={link.href}
+                                        onClick={() => setIsResourcesOpen(false)}
+                                        className={cn(
+                                            "block px-4 py-3 text-sm hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors",
+                                            pathname === link.href
+                                                ? "text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-900/20"
+                                                : "text-gray-700 dark:text-gray-300"
+                                        )}
+                                    >
+                                        {link.name}
+                                    </Link>
+                                ))}
+                            </div>
                         </div>
 
                         {navLinks.map((link) => (

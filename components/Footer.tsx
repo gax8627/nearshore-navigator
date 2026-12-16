@@ -10,7 +10,7 @@ export function Footer() {
     return (
         <footer className="bg-gray-900 text-white pt-12 pb-28 md:pb-20 border-t border-white/10">
             <div className="container mx-auto px-4 md:px-8">
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 mb-8">
                     <div className="col-span-1">
                         <Link href={`/${language}`} className="block group" aria-label="Nearshore Navigator Home">
                             <div className="relative w-44 md:w-60 h-12 md:h-16 transition-all group-hover:scale-105 duration-300">
@@ -30,6 +30,7 @@ export function Footer() {
                     <div>
                         <h4 className="font-semibold mb-4 text-gray-100">{t('nav.services')}</h4>
                         <ul className="space-y-2 text-sm text-gray-300">
+                            <li><Link href={`/${language}/services/shelter-services`} className="hover:text-primary-400">Mexico Shelter Services</Link></li>
                             <li><Link href={`/${language}/services/industrial-real-estate-baja`} className="hover:text-primary-400">{t('services.real_estate')}</Link></li>
                             <li><Link href={`/${language}/services/contract-manufacturing-tijuana`} className="hover:text-primary-400">{t('services.contract')}</Link></li>
                             <li><Link href={`/${language}/services/distribution-centers-tijuana`} className="hover:text-primary-400">{t('services.logistics')}</Link></li>
@@ -41,11 +42,23 @@ export function Footer() {
                     <div>
                         <h4 className="font-semibold mb-4 text-gray-100">{t('nav.resources')}</h4>
                         <ul className="space-y-2 text-sm text-gray-300">
+                            <li><Link href={`/${language}/tools/cost-calculator`} className="hover:text-primary-400">Mexico Cost Calculator</Link></li>
+                            <li><Link href={`/${language}/tools/mexico-40-hour-workweek-calculator`} className="hover:text-primary-400">2027 40-Hour Workweek Calculator</Link></li>
+                            <li><Link href={`/${language}/insights/top-10-shelter-companies-in-mexico-2026-matrix`} className="hover:text-primary-400">Top 10 Shelter Providers Matrix</Link></li>
                             <li><Link href={`/${language}/resources/tijuana-industrial-park-map`} className="hover:text-primary-400">{t('footer.industrial_map')}</Link></li>
                             <li><Link href={`/${language}/resources/questionnaire`} className="hover:text-primary-400">Assessment Questionnaire</Link></li>
                             <li><Link href={`/${language}/insights`} className="hover:text-primary-400">{t('nav.insights')}</Link></li>
                             <li><Link href={`/${language}/about`} className="hover:text-primary-400">{t('nav.about')}</Link></li>
                             <li><Link href={`/${language}/contact`} className="hover:text-primary-400">{t('nav.contact')}</Link></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 className="font-semibold mb-4 text-gray-100">{t('nav.locations') || 'Industrial Hubs'}</h4>
+                        <ul className="space-y-2 text-sm text-gray-300">
+                            <li><Link href={`/${language}/locations`} className="hover:text-primary-400">All Mexico Industrial Hubs</Link></li>
+                            <li><Link href={`/${language}/locations/hermosillo/shelter-services`} className="hover:text-primary-400">Hermosillo Shelter Services</Link></li>
+                            <li><Link href={`/${language}/locations/queretaro/shelter-services`} className="hover:text-primary-400">Querétaro Shelter Services</Link></li>
                         </ul>
                     </div>
 

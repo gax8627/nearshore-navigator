@@ -1,6 +1,7 @@
 import { getDictionary } from '../i18n/get-dictionary';
 import HomeClient from "./HomeClient";
 import { Metadata } from 'next';
+import { getAllPosts } from '@/app/constants/blog-data';
 
 export async function generateMetadata(props: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await props.params;
@@ -66,6 +67,35 @@ export default function Home() {
     ]
   };
 
+  const FLAGSHIP_SLUGS = [
+    'top-10-shelter-companies-in-mexico-2026-matrix',
+    'contract-manufacturing-vs-shelter-vs-standalone-mexico-2027',
+    'mexico-40-hour-workweek-2027-manufacturing-compliance-cost-guide',
+  ];
+  const allPosts = getAllPosts();
+  const flagshipPosts = FLAGSHIP_SLUGS
+    .map((slug) => allPosts.find((post) => post.slug === slug))
+    .filter((post): post is NonNullable<typeof post> => Boolean(post));
+  const fallbackPosts = allPosts.filter((post) => !FLAGSHIP_SLUGS.includes(post.slug));
+  const selectedPosts = [...flagshipPosts, ...fallbackPosts].slice(0, 3);
+
+  const initialPosts = selectedPosts.map((post) => ({
+    slug: post.slug,
+    title: post.title,
+    excerpt: post.excerpt,
+    date: post.date,
+    imageUrl: post.imageUrl,
+    tags: post.tags,
+    locales: post.locales
+      ? Object.fromEntries(
+          Object.entries(post.locales).map(([k, v]) => [
+            k,
+            { title: v.title, excerpt: v.excerpt, tags: v.tags },
+          ])
+        )
+      : undefined,
+  }));
+
   return (
     <>
       <script
@@ -76,7 +106,7 @@ export default function Home() {
        * SSR-only H1 removed to fix double-H1 SEO violation.
        * The primary visible H1 is rendered by HomeClient.
        */}
-      <HomeClient />
+      <HomeClient initialPosts={initialPosts} />
     </>
   );
 }
