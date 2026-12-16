@@ -5,3 +5,4 @@ scripts/segmented_leads/
 node_modules/
 *.csv
 .vscode/
+.gcloud-adc.json

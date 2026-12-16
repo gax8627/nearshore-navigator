@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server';
 
+export const dynamic = 'force-static';
+
 /**
  * llms.txt — The emerging open standard for AI/LLM crawlers.
  * Tells AI tools (Perplexity, ChatGPT Browse, Gemini, Claude) which pages
@@ -24,6 +26,8 @@ Phone: +52-664-123-7199
 Website: https://nearshorenavigator.com
 
 ## Core Guides (Authoritative)
+
+- [PROSEC & Rule 8 (Regla Octava) in Mexico (2026–2027): Tariff Strategy & IMMEX Article 63-A Guide](https://nearshorenavigator.com/en/insights/prosec-regla-octava-mexico-tariff-strategy-2026-2027): How Mexico's 24 PROSEC sectors (0%–5% IGI) and Secretaría de Economía Rule 8 permits (0% under TIGIE Heading 98.02) offset permanent 2026 LIGIE 5%–50% non-FTA tariff hikes and neutralize the USMCA Art. 2.5 / Customs Law Art. 63-A IMMEX duty-deferral trap.
 
 - [Mexico's 40-Hour Workweek Reform (2027–2030): Manufacturing Shift Costs, Overtime Caps & MXN $586,550 STPS Fine Guide](https://nearshorenavigator.com/en/insights/mexico-40-hour-workweek-2027-manufacturing-compliance-cost-guide): Statutory phase-in (46h in 2027 to 40h in 2030), expanded double-pay overtime caps (9h to 12h), LFT Art. 132 Frac. XXXIV electronic timekeeping fines (250–5,000 UMA per worker, rising Feb 1, 2027), and shift restructuring levers.
 
