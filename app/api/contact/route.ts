@@ -131,64 +131,75 @@ export async function POST(req: Request) {
             }
         }
 
-        // CRM Integration (Brevo)
-        try {
-            await brevo.createContact({
-                email,
-                attributes: {
-                    FIRSTNAME: name.split(' ')[0],
-                    LASTNAME: name.split(' ').slice(1).join(' ') || 'Lead',
-                    COMPANY: company || '',
-                    SMS: phone || '',
-                    SOURCE: source || 'website_contact_form',
-                    INTENT_CATEGORY: intentResult.category,
-                    INTENT_SCORE: intentResult.score.toString(),
-                    URGENCY: intentResult.urgency
-                },
-                updateEnabled: true
-            });
-            console.log('[Contact API] Sync to Brevo successful.');
-        } catch (crmError) {
-            console.error('[Contact API] CRM Sync Error (Brevo):', crmError);
-        }
+        // Parallelize independent post-DB side effects to minimize Fluid CPU duration
+        await Promise.allSettled([
+            // CRM Integration (Brevo)
+            (async () => {
+                try {
+                    await brevo.createContact({
+                        email,
+                        attributes: {
+                            FIRSTNAME: name.split(' ')[0],
+                            LASTNAME: name.split(' ').slice(1).join(' ') || 'Lead',
+                            COMPANY: company || '',
+                            SMS: phone || '',
+                            SOURCE: source || 'website_contact_form',
+                            INTENT_CATEGORY: intentResult.category,
+                            INTENT_SCORE: intentResult.score.toString(),
+                            URGENCY: intentResult.urgency
+                        },
+                        updateEnabled: true
+                    });
+                    console.log('[Contact API] Sync to Brevo successful.');
+                } catch (crmError) {
+                    console.error('[Contact API] CRM Sync Error (Brevo):', crmError);
+                }
+            })(),
 
-        // Notifications (DP1: Autonomous Alert)
-        try {
-            const { notifyLead } = await import('@/lib/notifications');
-            await notifyLead({
-                name,
-                email,
-                company: company || 'N/A',
-                score: intentResult.score,
-                intentCategory: intentResult.category,
-                urgency: intentResult.urgency,
-                tags: [source || 'contact_form']
-            });
-        } catch (notifError) {
-            console.error('[Contact API] Notification Error:', notifError);
-        }
-        try {
-            await brevo.sendEmail({
-                to: [{ email: 'denisse@nearshorenavigator.com', name: 'Denisse Gastelum' }],
-                subject: `New Lead: ${escapeHtml(name)} (${escapeHtml(source || 'Contact Form')})`,
-                htmlContent: `
-                    <div style="font-family: sans-serif; padding: 20px; border: 1px solid #eee; border-radius: 10px;">
-                        <h2 style="color: #2563eb;">New Lead Captured</h2>
-                        <p><strong>Name:</strong> ${escapeHtml(name)}</p>
-                        <p><strong>Email:</strong> ${escapeHtml(email)}</p>
-                        <p><strong>Company:</strong> ${escapeHtml(company || 'N/A')}</p>
-                        <p><strong>Phone:</strong> ${escapeHtml(phone || 'N/A')}</p>
-                        <p><strong>Source:</strong> ${escapeHtml(source || 'website_contact_form')}</p>
-                        <hr />
-                        <p><strong>Message:</strong></p>
-                        <p>${escapeHtml(message || 'No message provided.')}</p>
-                    </div>
-                `
-            });
-            console.log('[Contact API] Notification sent.');
-        } catch (notifError) {
-            console.error('[Contact API] Notification Error:', notifError);
-        }
+            // Notifications (DP1: Autonomous Alert)
+            (async () => {
+                try {
+                    const { notifyLead } = await import('@/lib/notifications');
+                    await notifyLead({
+                        name,
+                        email,
+                        company: company || 'N/A',
+                        score: intentResult.score,
+                        intentCategory: intentResult.category,
+                        urgency: intentResult.urgency,
+                        tags: [source || 'contact_form']
+                    });
+                } catch (notifError) {
+                    console.error('[Contact API] Notification Error:', notifError);
+                }
+            })(),
+
+            // Email Notification (Brevo)
+            (async () => {
+                try {
+                    await brevo.sendEmail({
+                        to: [{ email: 'denisse@nearshorenavigator.com', name: 'Denisse Gastelum' }],
+                        subject: `New Lead: ${escapeHtml(name)} (${escapeHtml(source || 'Contact Form')})`,
+                        htmlContent: `
+                            <div style="font-family: sans-serif; padding: 20px; border: 1px solid #eee; border-radius: 10px;">
+                                <h2 style="color: #2563eb;">New Lead Captured</h2>
+                                <p><strong>Name:</strong> ${escapeHtml(name)}</p>
+                                <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+                                <p><strong>Company:</strong> ${escapeHtml(company || 'N/A')}</p>
+                                <p><strong>Phone:</strong> ${escapeHtml(phone || 'N/A')}</p>
+                                <p><strong>Source:</strong> ${escapeHtml(source || 'website_contact_form')}</p>
+                                <hr />
+                                <p><strong>Message:</strong></p>
+                                <p>${escapeHtml(message || 'No message provided.')}</p>
+                            </div>
+                        `
+                    });
+                    console.log('[Contact API] Notification sent.');
+                } catch (notifError) {
+                    console.error('[Contact API] Notification Error:', notifError);
+                }
+            })(),
+        ]);
 
         return NextResponse.json({ success: true });
 

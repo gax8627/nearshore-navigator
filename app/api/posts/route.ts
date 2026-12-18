@@ -5,6 +5,10 @@ function isDbConfigured() {
   return !!(process.env.POSTGRES_URL || process.env.POSTGRES_URL_NON_POOLING);
 }
 
+const CACHE_HEADERS = {
+  'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400',
+};
+
 // GET /api/posts — Public: list published posts (no auth)
 export async function GET(req: NextRequest) {
   const { searchParams } = req.nextUrl;
@@ -18,7 +22,6 @@ export async function GET(req: NextRequest) {
         slug: p.slug,
         title: p.title,
         excerpt: p.excerpt,
-        content: p.content || '',
         category: 'General',
         imageUrl: p.imageUrl,
         tags: JSON.stringify(p.tags),
@@ -27,7 +30,7 @@ export async function GET(req: NextRequest) {
         createdAt: p.date,
         updatedAt: p.date,
       }));
-      return NextResponse.json({ posts: fallback });
+      return NextResponse.json({ posts: fallback }, { headers: CACHE_HEADERS });
     }
 
     const { db } = await import('@/lib/db');
@@ -35,13 +38,25 @@ export async function GET(req: NextRequest) {
     const { desc, eq } = await import('drizzle-orm');
 
     const result = await db
-      .select()
+      .select({
+        id: posts.id,
+        slug: posts.slug,
+        title: posts.title,
+        excerpt: posts.excerpt,
+        category: posts.category,
+        imageUrl: posts.imageUrl,
+        tags: posts.tags,
+        readTime: posts.readTime,
+        published: posts.published,
+        createdAt: posts.createdAt,
+        updatedAt: posts.updatedAt,
+      })
       .from(posts)
       .where(eq(posts.published, true))
       .orderBy(desc(posts.createdAt))
       .limit(limit);
 
-    return NextResponse.json({ posts: result });
+    return NextResponse.json({ posts: result }, { headers: CACHE_HEADERS });
   } catch (error) {
     console.error('Error fetching public posts:', error);
     // Fallback on any DB error
@@ -50,7 +65,6 @@ export async function GET(req: NextRequest) {
       slug: p.slug,
       title: p.title,
       excerpt: p.excerpt,
-      content: p.content || '',
       category: 'General',
       imageUrl: p.imageUrl,
       tags: JSON.stringify(p.tags),
@@ -59,6 +73,6 @@ export async function GET(req: NextRequest) {
       createdAt: p.date,
       updatedAt: p.date,
     }));
-    return NextResponse.json({ posts: fallback });
+    return NextResponse.json({ posts: fallback }, { headers: CACHE_HEADERS });
   }
 }

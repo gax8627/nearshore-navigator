@@ -16,6 +16,9 @@ type Props = {
 import { getDictionary } from "@/app/i18n/get-dictionary";
 import { INDEXABLE_LOCALES } from "@/app/constants/seo-config";
 
+export const dynamic = 'force-static';
+export const dynamicParams = false;
+
 
 
 export async function generateStaticParams() {

@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server';
 import { getAllPosts } from '@/app/constants/blog-data';
 
+export const dynamic = 'force-static';
+
 /**
  * llms-full.txt — The emerging open standard for AI/LLM crawlers.
  * Exposes complete, unabbreviated context for AI models (Perplexity, Claude, ChatGPT, Gemini).

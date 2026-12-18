@@ -8,6 +8,9 @@ import { Metadata } from "next";
 // Indexable locales for insights: en, es, de, ja (synced with INDEXABLE_LOCALES)
 const BLOG_INDEXABLE_LANGS = new Set(INDEXABLE_LOCALES);
 
+export const dynamic = 'force-static';
+export const dynamicParams = false;
+
 function formatImageUrl(imageUrl: string, baseUrl: string = 'https://nearshorenavigator.com'): string {
   if (!imageUrl) return `${baseUrl}/images/nearshore-logo-brand.webp`;
   if (imageUrl.startsWith('http://') || imageUrl.startsWith('https://')) {
@@ -179,25 +182,7 @@ function getStructuredData(post: BlogPostType, lang: string) {
 
 export default async function BlogPostPage({ params }: { params: Promise<{ lang: string; slug: string }> }) {
   const { lang, slug } = await params;
-  let post = getPostBySlug(slug);
-
-  try {
-    const res = await fetch(`${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/api/posts/${slug}`, {
-      next: { revalidate: 60 },
-    });
-
-    if (res.ok) {
-      const data = await res.json();
-        if (data.post) {
-          post = {
-            ...data.post,
-            tags: typeof data.post.tags === 'string' ? JSON.parse(data.post.tags) : data.post.tags
-          };
-        }
-    }
-  } catch (error) {
-    console.warn(`Failed to fetch post ${slug} from API, using fallback.`);
-  }
+  const post = getPostBySlug(slug);
 
   if (!post) {
     notFound();

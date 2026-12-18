@@ -5,6 +5,9 @@ import { getLocalizedSeoContent } from "@/app/i18n/get-seo-content";
 
 import { TIER1_CITIES, INDEXABLE_LOCALES, getAlternateLanguages } from "@/app/constants/seo-config";
 
+export const dynamic = 'force-static';
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   const cities = Array.from(TIER1_CITIES);
   const services = ['contract-manufacturing', 'shelter-services', 'customs-brokerage', 'distribution-centers', 'industrial-real-estate'];

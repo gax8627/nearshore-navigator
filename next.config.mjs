@@ -1,6 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
     images: {
+        minimumCacheTTL: 2678400,
         remotePatterns: [
             {
                 protocol: 'https',
@@ -10,6 +11,32 @@ const nextConfig = {
     },
     async redirects() {
         return [
+            {
+                source: '/:path*',
+                has: [{ type: 'host', value: 'www.nearshorenavigator.com' }],
+                destination: 'https://nearshorenavigator.com/:path*',
+                permanent: true,
+            },
+            {
+                source: '/zh',
+                destination: '/en',
+                permanent: false,
+            },
+            {
+                source: '/zh/:path*',
+                destination: '/en',
+                permanent: false,
+            },
+            {
+                source: '/ko',
+                destination: '/en',
+                permanent: false,
+            },
+            {
+                source: '/ko/:path*',
+                destination: '/en',
+                permanent: false,
+            },
             {
                 source: '/discovery',
                 destination: 'https://calendly.com/denisse-nearshorenavigator/30min',
@@ -63,6 +90,28 @@ const nextConfig = {
                 permanent: true,
             }
         ]
+    },
+    async headers() {
+        return [
+            {
+                source: '/images/:path*',
+                headers: [
+                    {
+                        key: 'Cache-Control',
+                        value: 'public, max-age=31536000, immutable',
+                    },
+                ],
+            },
+            {
+                source: '/fonts/:path*',
+                headers: [
+                    {
+                        key: 'Cache-Control',
+                        value: 'public, max-age=31536000, immutable',
+                    },
+                ],
+            },
+        ];
     },
     // Prevent Next.js from aggressively bundling the massive CSV directories into serverless functions
     // NOTE: outputFileTracingExcludes was moved from experimental to top-level in Next.js 15

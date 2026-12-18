@@ -1,5 +1,7 @@
 import { MetadataRoute } from 'next'
 
+export const dynamic = 'force-static';
+
 export default function robots(): MetadataRoute.Robots {
     return {
         rules: [
@@ -19,7 +21,20 @@ export default function robots(): MetadataRoute.Robots {
                     'cohere-ai',
                 ],
                 allow: '/',
-                disallow: ['/api/', '/admin/'],
+                disallow: ['/api/', '/_next/', '/admin/'],
+            },
+            {
+                userAgent: [
+                    'Bytespider',
+                    'PetalBot',
+                    'AhrefsBot',
+                    'SemrushBot',
+                    'CCBot',
+                    'DataForSeoBot',
+                    'MJ12bot',
+                    'Meta-ExternalAgent',
+                ],
+                disallow: '/',
             },
         ],
         sitemap: 'https://nearshorenavigator.com/sitemap.xml',

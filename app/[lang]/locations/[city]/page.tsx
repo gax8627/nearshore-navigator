@@ -12,6 +12,9 @@ type Props = {
 
 import { getDictionary } from "@/app/i18n/get-dictionary";
 
+export const dynamic = 'force-static';
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   const cities = Array.from(TIER1_CITIES);
 

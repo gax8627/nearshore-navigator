@@ -16,7 +16,7 @@ export function BlogCard({ post }: { post: BlogPost }) {
     const excerpt = localized?.excerpt || post.excerpt;
     const tags = localized?.tags || post.tags;
     const wordCount = (post.content || '').replace(/<[^>]*>?/gm, '').split(/\s+/).length;
-    const readTime = Math.max(3, Math.ceil(wordCount / 200));
+    const readTime = post.readTime ?? Math.max(3, Math.ceil(wordCount / 200));
 
     return (
         <Link href={href} className="group block h-full">

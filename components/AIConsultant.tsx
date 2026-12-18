@@ -47,8 +47,11 @@ export function AIConsultant() {
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ messages: [...messages, userMsg] })
             });
-            const data = await res.json();
-            setMessages(prev => [...prev, data]);
+            const data = await res.json().catch(() => null);
+            if (!res.ok || typeof data?.content !== 'string') {
+                throw new Error(data?.error || `Chat request failed (${res.status})`);
+            }
+            setMessages(prev => [...prev, { role: 'assistant', content: data.content }]);
         } catch {
             setMessages(prev => [...prev, { role: 'assistant', content: "I encountered a temporary issue. Please try again or contact Denisse directly at denisse@nearshorenavigator.com." }]);
         } finally {

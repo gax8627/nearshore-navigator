@@ -67,17 +67,86 @@ Your role:
 - Do NOT fabricate data. If you don't have information, say so and offer to connect the user with Denisse Martinez directly.
 - Keep responses under 200 words unless the user asks for a detailed breakdown.`;
 
+const MAX_MESSAGES = 20;
+const MAX_MESSAGE_LENGTH = 1500;
+const RATE_LIMIT_WINDOW_MS = 60_000;
+const RATE_LIMIT_MAX_REQUESTS = 20;
+
+const rateLimitStore = new Map<string, { count: number; resetAt: number }>();
+
+function getClientIp(req: Request): string {
+  const forwardedFor = req.headers.get('x-forwarded-for');
+  if (forwardedFor) {
+    return forwardedFor.split(',')[0].trim() || 'unknown';
+  }
+  return req.headers.get('x-real-ip')?.trim() || 'unknown';
+}
+
+function isRateLimited(ip: string): boolean {
+  const now = Date.now();
+
+  if (rateLimitStore.size > 500) {
+    for (const [key, entry] of rateLimitStore.entries()) {
+      if (entry.resetAt <= now) {
+        rateLimitStore.delete(key);
+      }
+    }
+  }
+
+  const existing = rateLimitStore.get(ip);
+  if (!existing || existing.resetAt <= now) {
+    rateLimitStore.set(ip, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
+    return false;
+  }
+
+  existing.count += 1;
+  return existing.count > RATE_LIMIT_MAX_REQUESTS;
+}
+
 export async function POST(req: Request) {
   try {
+    if (isRateLimited(getClientIp(req))) {
+      return NextResponse.json(
+        { error: 'Too many requests. Please try again later.' },
+        { status: 429 }
+      );
+    }
+
     const body = await req.json().catch(() => ({}));
-    const messages = Array.isArray(body?.messages) ? body.messages : [];
-    if (messages.length === 0) {
+    if (body?.messages !== undefined && !Array.isArray(body.messages)) {
+      return NextResponse.json(
+        { error: 'Invalid messages format.' },
+        { status: 400 }
+      );
+    }
+
+    const rawMessages = Array.isArray(body?.messages) ? body.messages : [];
+    if (rawMessages.length === 0) {
       return NextResponse.json({
         role: 'assistant',
         content: 'Hello! I am your AI nearshoring consultant. How can I assist your manufacturing expansion to Mexico today?'
       });
     }
-    const lastMessage = messages[messages.length - 1]?.content || '';
+
+    // Sanitize instead of rejecting: keep the most recent well-formed messages and
+    // truncate long ones, so a long conversation never locks the user out of chat.
+    const messages = rawMessages
+      .filter((m: unknown): m is { role: string; content: string } =>
+        !!m && typeof (m as { content?: unknown }).content === 'string')
+      .slice(-MAX_MESSAGES)
+      .map((m: { role: string; content: string }) => ({
+        role: m.role === 'assistant' ? 'assistant' : 'user',
+        content: m.content.slice(0, MAX_MESSAGE_LENGTH),
+      }));
+
+    if (messages.length === 0 || messages[messages.length - 1].role !== 'user') {
+      return NextResponse.json(
+        { error: 'The last message must be a user message.' },
+        { status: 400 }
+      );
+    }
+
+    const lastMessage = messages[messages.length - 1].content;
 
     // Build RAG context from internal datasets
     const ragContext = buildRagContext(lastMessage);

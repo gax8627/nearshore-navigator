@@ -2,6 +2,7 @@ import { getAlternateLanguages } from '@/app/constants/seo-config';
 import { InsightsClient } from "./InsightsClient";
 import { getDictionary } from "@/app/i18n/get-dictionary";
 import { Metadata } from "next";
+import { getAllPosts } from "@/app/constants/blog-data";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
@@ -22,5 +23,23 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 }
 
 export default function page() {
-  return <InsightsClient />;
+  const initialPosts = getAllPosts().map((post) => ({
+    slug: post.slug,
+    title: post.title,
+    excerpt: post.excerpt,
+    imageUrl: post.imageUrl,
+    tags: post.tags,
+    date: post.date,
+    readTime: Math.max(3, Math.ceil((post.content || '').replace(/<[^>]*>?/gm, '').split(/\s+/).length / 200)),
+    locales: post.locales
+      ? Object.fromEntries(
+          Object.entries(post.locales).map(([k, v]) => [
+            k,
+            { title: v.title, excerpt: v.excerpt, tags: v.tags },
+          ])
+        )
+      : undefined,
+  }));
+
+  return <InsightsClient initialPosts={initialPosts} />;
 }

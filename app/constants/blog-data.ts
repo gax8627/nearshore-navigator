@@ -8,6 +8,7 @@ export type BlogPost = {
   imageUrl: string;
   tags: string[];
   content?: string; // HTML content or markdown
+  readTime?: number; // precomputed minutes, used when content is not shipped to the client
   faqSchema?: { q: string; a: string }[]; // PAA-optimized FAQ pairs for FAQPage schema
   howToSchema?: {
     name: string;

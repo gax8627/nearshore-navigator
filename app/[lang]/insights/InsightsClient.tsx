@@ -6,17 +6,16 @@ import { useLanguage } from "@/app/context/LanguageContext";
 import { TrendingUp } from "lucide-react";
 import { useEffect, useState } from "react";
 import { getMarketInsights } from "@/lib/mra-service";
-import { BLOG_POSTS } from "@/app/constants/blog-data";
+import type { BlogPost } from "@/app/constants/blog-data";
 import { MRA_DATA } from "@/app/constants/mra-data";
 
-const posts = BLOG_POSTS;
 const mra = MRA_DATA;
 
 // This is a client component
-export function InsightsClient() {
+export function InsightsClient({ initialPosts = [] }: { initialPosts?: BlogPost[] }) {
     const { t, language } = useLanguage();
     const [insights, setInsights] = useState<any[]>([]);
-    const [blogPosts, setBlogPosts] = useState<any[]>(BLOG_POSTS);
+    const [blogPosts] = useState<BlogPost[]>(initialPosts);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
@@ -25,18 +24,6 @@ export function InsightsClient() {
                 // Fetch market insights
                 const insightsData = await getMarketInsights();
                 setInsights(insightsData);
-
-                // Fetch blog posts
-                const res = await fetch('/api/posts');
-                if (res.ok) {
-                    const data = await res.json();
-                    if (data.posts && data.posts.length > 0) {
-                        setBlogPosts(data.posts.map((p: any) => ({
-                            ...p,
-                            tags: typeof p.tags === 'string' ? JSON.parse(p.tags) : p.tags
-                        })));
-                    }
-                }
             } catch (err) {
                 console.error("Failed to fetch data:", err);
             } finally {

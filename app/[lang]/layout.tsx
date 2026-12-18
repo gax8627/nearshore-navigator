@@ -7,6 +7,11 @@ import { ThemeProvider } from '@/app/context/ThemeContext'
 import { SchemaMarkup } from '@/components/SchemaMarkup'
 import { AIConsultant } from '@/components/AIConsultant'
 import WhatsAppButton from '@/app/components/WhatsAppButton'
+import { INDEXABLE_LOCALES } from '@/app/constants/seo-config'
+
+export function generateStaticParams() {
+  return INDEXABLE_LOCALES.map((lang) => ({ lang }))
+}
 
 export const viewport: Viewport = {
   width: 'device-width',

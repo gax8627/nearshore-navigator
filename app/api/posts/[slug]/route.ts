@@ -22,6 +22,10 @@ function formatFallback(p: BlogPost) {
   };
 }
 
+const CACHE_HEADERS = {
+  'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400',
+};
+
 // GET /api/posts/:slug — Public: get a single published post (no auth)
 export async function GET(req: NextRequest, { params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -32,7 +36,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ slug
       if (!fallbackPost) {
         return NextResponse.json({ error: 'Post not found' }, { status: 404 });
       }
-      return NextResponse.json({ post: formatFallback(fallbackPost) });
+      return NextResponse.json({ post: formatFallback(fallbackPost) }, { headers: CACHE_HEADERS });
     }
 
     const { db } = await import('@/lib/db');
@@ -49,17 +53,17 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ slug
       // Try fallback
       const fallbackPost = getPostBySlug(slug);
       if (fallbackPost) {
-        return NextResponse.json({ post: formatFallback(fallbackPost) });
+        return NextResponse.json({ post: formatFallback(fallbackPost) }, { headers: CACHE_HEADERS });
       }
       return NextResponse.json({ error: 'Post not found' }, { status: 404 });
     }
 
-    return NextResponse.json({ post });
+    return NextResponse.json({ post }, { headers: CACHE_HEADERS });
   } catch (error) {
     console.error('Error fetching post by slug:', error);
     const fallbackPost = getPostBySlug(slug);
     if (fallbackPost) {
-      return NextResponse.json({ post: formatFallback(fallbackPost) });
+      return NextResponse.json({ post: formatFallback(fallbackPost) }, { headers: CACHE_HEADERS });
     }
     return NextResponse.json({ error: 'Post not found' }, { status: 404 });
   }
