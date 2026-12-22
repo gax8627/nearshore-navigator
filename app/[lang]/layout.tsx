@@ -13,6 +13,8 @@ export function generateStaticParams() {
   return INDEXABLE_LOCALES.map((lang) => ({ lang }))
 }
 
+export const dynamicParams = false;
+
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,

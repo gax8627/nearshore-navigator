@@ -8,7 +8,7 @@ export default function robots(): MetadataRoute.Robots {
             {
                 userAgent: '*',
                 allow: '/',
-                disallow: ['/api/', '/_next/', '/admin/'],
+                disallow: ['/api/', '/_next/', '/admin/', '/_vercel/'],
             },
             {
                 userAgent: [
@@ -21,7 +21,7 @@ export default function robots(): MetadataRoute.Robots {
                     'cohere-ai',
                 ],
                 allow: '/',
-                disallow: ['/api/', '/_next/', '/admin/'],
+                disallow: ['/api/', '/_next/', '/admin/', '/_vercel/'],
             },
             {
                 userAgent: [
@@ -33,6 +33,9 @@ export default function robots(): MetadataRoute.Robots {
                     'DataForSeoBot',
                     'MJ12bot',
                     'Meta-ExternalAgent',
+                    'Amazonbot',
+                    'Diffbot',
+                    'FacebookBot',
                 ],
                 disallow: '/',
             },

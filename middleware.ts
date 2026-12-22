@@ -15,6 +15,23 @@ const isClerkConfigured = !!(
   process.env.CLERK_SECRET_KEY
 );
 
+// Cache Clerk handler at module scope so it is only imported and constructed once per instance
+let cachedClerkHandler: ((req: NextRequest, event: any) => Promise<Response>) | null = null;
+
+async function getClerkHandler() {
+  if (cachedClerkHandler) return cachedClerkHandler;
+  const { clerkMiddleware, createRouteMatcher } = await import('@clerk/nextjs/server');
+  const isAdminPublicRoute = createRouteMatcher(['/admin/sign-in(.*)']);
+  cachedClerkHandler = clerkMiddleware(async (auth, req) => {
+    if (isAdminPublicRoute(req)) {
+      return NextResponse.next();
+    }
+    await auth.protect();
+    return NextResponse.next();
+  }) as (req: NextRequest, event: any) => Promise<Response>;
+  return cachedClerkHandler;
+}
+
 // Helper to match locales from Accept-Language header.
 // Only returns supported (indexable) locales: en, es, de, ja. Unsupported browser
 // languages fall through to the default /en (see redirect block below).
@@ -51,19 +68,8 @@ export async function middleware(request: NextRequest) {
     // If Clerk is configured, use Clerk auth
     if (isClerkConfigured) {
       try {
-        const { clerkMiddleware, createRouteMatcher } = await import('@clerk/nextjs/server');
-        const isAdminPublicRoute = createRouteMatcher(['/admin/sign-in(.*)']);
-        
-        // Create and invoke Clerk middleware
-        const clerkHandler = clerkMiddleware(async (auth, req) => {
-          if (isAdminPublicRoute(req)) {
-            return NextResponse.next();
-          }
-          await auth.protect();
-          return NextResponse.next();
-        });
-        
-        return clerkHandler(request, {} as any);
+        const clerkHandler = await getClerkHandler();
+        return await clerkHandler(request, {} as any);
       } catch (e) {
         // Clerk failed — fail-closed: block admin access rather than allowing through.
         // Admin API routes have their own auth() checks, but admin UI pages do not.
@@ -74,16 +80,6 @@ export async function middleware(request: NextRequest) {
     
     // No Clerk keys — allow admin pages to show "Setup Required" UI
     return NextResponse.next();
-  }
-
-  // ─── Domain Consistency: WWW to Non-WWW ─────────────────
-  const host = request.headers.get('host');
-  if (host?.startsWith('www.')) {
-    const newHost = host.replace('www.', '');
-    return NextResponse.redirect(
-      new URL(request.nextUrl.pathname + request.nextUrl.search, `https://${newHost}`),
-      301
-    );
   }
 
   // ─── Public Routes: Locale Routing ───────────────────────
@@ -129,6 +125,7 @@ export async function middleware(request: NextRequest) {
         status: 410,
         headers: {
           'Content-Type': 'text/html; charset=utf-8',
+          'Cache-Control': 'public, max-age=86400, s-maxage=604800, immutable',
         },
       }
     );

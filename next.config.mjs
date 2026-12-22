@@ -20,22 +20,22 @@ const nextConfig = {
             {
                 source: '/zh',
                 destination: '/en',
-                permanent: false,
+                permanent: true,
             },
             {
                 source: '/zh/:path*',
                 destination: '/en',
-                permanent: false,
+                permanent: true,
             },
             {
                 source: '/ko',
                 destination: '/en',
-                permanent: false,
+                permanent: true,
             },
             {
                 source: '/ko/:path*',
                 destination: '/en',
-                permanent: false,
+                permanent: true,
             },
             {
                 source: '/discovery',
