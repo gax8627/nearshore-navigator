@@ -29,7 +29,7 @@ export default async function ServicesHubPage(props: { params: Promise<{ lang: s
     {
       title: 'Customs Brokerage & USMCA Compliance',
       slug: 'customs-brokerage',
-      description: 'Pedimentos clearance, Annex 24/31 tracking, 0% USMCA preferential tariffs, and Section 301 mitigation.'
+      description: 'Pedimentos coordination, Annex 24/30 tracking, USMCA qualification frameworks, and Section 301 compliance strategy.'
     },
     {
       title: 'Industrial Real Estate & Site Selection',
@@ -37,9 +37,9 @@ export default async function ServicesHubPage(props: { params: Promise<{ lang: s
       description: 'Lease representation, build-to-suit negotiation, and energy audit analysis across Baja California industrial parks.'
     },
     {
-      title: 'Contract Manufacturing & Shelter Advisory',
+      title: 'Contract Manufacturing Advisory (Tijuana)',
       slug: 'contract-manufacturing-tijuana',
-      description: 'Turnkey IMMEX shelter service setup, labor recruitment, payroll administration, and customs compliance.'
+      description: 'Connect with vetted Tijuana contract manufacturers for electronics, medical devices, aerospace, and precision assembly.'
     },
     {
       title: 'Distribution Centers & Section 321 Guide',

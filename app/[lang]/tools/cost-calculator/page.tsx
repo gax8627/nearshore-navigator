@@ -12,11 +12,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang } = await params;
 
   return {
-    title: { absolute: 'Mexico Manufacturing Cost Calculator (2026 Free Tool)' },
-    description: 'Model fully-burdened Mexico vs. US manufacturing costs in 30s: $5.27–$7.84/hr labor, Class A leases ($0.55–$0.85/sqft) & annual ROI. Free tool.',
+    title: { absolute: 'Mexico Manufacturing Cost Calculator (2026 Planning Tool)' },
+    description: 'Model directional Mexico vs. US manufacturing scenarios, Class A industrial footprint, and operating model trade-offs. Request a custom quote for budgeting.',
     openGraph: {
-      title: 'Mexico Manufacturing Cost Calculator (2026 Free Tool)',
-      description: 'Model fully-burdened Mexico vs. US manufacturing costs in 30s: $5.27–$7.84/hr labor, Class A leases ($0.55–$0.85/sqft) & annual ROI. Free tool.',
+      title: 'Mexico Manufacturing Cost Calculator (2026 Planning Tool)',
+      description: 'Model directional Mexico vs. US manufacturing scenarios, Class A industrial footprint, and operating model trade-offs. Request a custom quote for budgeting.',
+      url: `https://nearshorenavigator.com/${lang}/tools/cost-calculator`,
     },
     alternates: {
       canonical: `https://nearshorenavigator.com/${lang}/tools/cost-calculator`,
@@ -42,7 +43,7 @@ export default async function CostCalculatorPage({ params }: Props) {
     "author": {
       "@type": "Person",
       "name": "Denisse Martinez",
-      "url": "https://nearshorenavigator.com/about/denisse-martinez"
+      "url": `https://nearshorenavigator.com/${lang}/about/denisse-martinez`
     }
   };
 

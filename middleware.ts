@@ -62,14 +62,31 @@ function getPreferredLocale(request: NextRequest): string | undefined {
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  const host = request.headers.get('host') || '';
+  const isPreviewHost =
+    host.endsWith('.vercel.app') ||
+    (process.env.VERCEL_ENV !== undefined && process.env.VERCEL_ENV !== 'production');
 
-  // ─── Admin Routes ────────────────────────────────────────
-  if (pathname.startsWith('/admin') || pathname.startsWith('/api/admin')) {
+  const withPreviewHeaders = (res: NextResponse) => {
+    if (isPreviewHost) {
+      res.headers.set('X-Robots-Tag', 'noindex, nofollow');
+    }
+    return res;
+  };
+
+  // ─── Admin Routes (including localized /[lang]/admin/*) ─
+  const isAdminPath =
+    pathname.startsWith('/admin') ||
+    pathname.startsWith('/api/admin') ||
+    /^\/(en|es|de|ja)\/admin(\/|$)/.test(pathname);
+  if (isAdminPath) {
     // If Clerk is configured, use Clerk auth
     if (isClerkConfigured) {
       try {
         const clerkHandler = await getClerkHandler();
-        return await clerkHandler(request, {} as any);
+        const res = await clerkHandler(request, {} as any);
+        res.headers.set('X-Robots-Tag', 'noindex, nofollow');
+        return res;
       } catch (e) {
         // Clerk failed — fail-closed: block admin access rather than allowing through.
         // Admin API routes have their own auth() checks, but admin UI pages do not.
@@ -78,8 +95,10 @@ export async function middleware(request: NextRequest) {
       }
     }
     
-    // No Clerk keys — allow admin pages to show "Setup Required" UI
-    return NextResponse.next();
+    // No Clerk keys — allow admin pages to show "Setup Required" UI but block indexing
+    const adminRes = NextResponse.next();
+    adminRes.headers.set('X-Robots-Tag', 'noindex, nofollow');
+    return adminRes;
   }
 
   // ─── Public Routes: Locale Routing ───────────────────────
@@ -148,10 +167,10 @@ export async function middleware(request: NextRequest) {
       request.url
     );
     
-    return NextResponse.redirect(redirectUrl, 301);
+    return withPreviewHeaders(NextResponse.redirect(redirectUrl, 301));
   }
 
-  return NextResponse.next();
+  return withPreviewHeaders(NextResponse.next());
 }
 
 export const config = {

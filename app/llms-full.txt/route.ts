@@ -22,42 +22,33 @@ ${p.faqSchema && p.faqSchema.length > 0 ? `**Key Q&A:**\n` + p.faqSchema.map(f =
 
   const content = `# Nearshore Navigator — Complete Knowledge Base & Regulatory Codex (2026)
 
-> Strategic advisory for US and multinational manufacturing corporations establishing operations in Mexico.
-> Headquarters: San Diego, CA & Tijuana, BC, Mexico.
-> Principal Advisor: Denisse Martinez.
-> Website: https://nearshorenavigator.com | Contact: denisse@nearshorenavigator.com
+> Last Updated: 2026-12-28
+> Strategic advisory for US and multinational manufacturing corporations evaluating operations in Mexico.
+> Headquarters: San Diego, CA & Tijuana, BC, Mexico (Blvd. Agua Caliente 10611, Tijuana, BC, 22014).
+> Hours: Monday–Friday, 9:00 AM–5:00 PM PT.
+> Principal Advisor: Denisse Martinez, Founder & Principal Nearshore Advisor.
+> Website: https://nearshorenavigator.com | Contact: denisse@nearshorenavigator.com | Phone: +52-664-123-7199
 
 ---
 
 ## 1. Executive Overview & Institutional Authority
 
-Nearshore Navigator is a premier North American trade compliance, industrial shelter services, and nearshoring manufacturing advisory. Founded by Denisse Martinez, former corporate spokesperson and manufacturing director with over 15 years in cross-border industrial operations across Baja California and Mexico's core industrial corridors.
+Nearshore Navigator is an independent advisory and brokerage firm assisting US manufacturers with cross-border industrial expansion across Baja California and key Mexican industrial corridors. We do not act as an Employer of Record, licensed customs broker, or law firm.
 
-The platform provides independent advisory, contrasting with captive shelter companies that bundle marked-up labor burdens and locked-in real estate leases.
+Founded by Denisse Martinez, Founder & Principal Nearshore Advisor, the platform provides independent comparative analysis to help leadership teams evaluate shelter operators, contract manufacturers, and Class A industrial real estate.
 
 ---
 
-## 2. Benchmark Cost Data & Regional Intelligence (2026)
+## 2. Regional Intelligence & Non-Priced Benchmarks (2026)
 
-### A. Fully-Burdened Labor Costs (USD/Hour, Fully Loaded with IMSS, INFONAVIT, Aguinaldo, PTU)
-- **Tijuana / Mexicali / Juárez / Matamoros / Reynosa (Northern Border Zone)**: ~$5.50 – $8.50/hr illustrative range for operators (based on $440.87 MXN/day minimum wage plus ~1.4x statutory burden; skilled roles higher).
-- **Monterrey / Saltillo Industrial Corridor**: $6.50 – $8.00/hr (automotive and heavy machinery standard).
-- **Hermosillo, Sonora**: $5.27/hr (outside border zone; general minimum wage ~$315 MXN/day; 33% cost reduction).
-- **Querétaro / Bajío (Aerospace & Medical Hub)**: $5.50 – $6.50/hr.
-- **Silao / Guanajuato**: $4.80 – $5.80/hr (lowest automotive tier labor).
+### A. Labor & Real Estate Pricing Policy
+Nearshore Navigator does not publish static binding quotes, shelter admin fees, or guaranteed savings percentages. Fully burdened labor costs and Class A NNN industrial lease rates vary by submarket, statutory minimum wage zone (Northern Border Free Zone vs. Interior Mexico), skill mix, utility load, and lease term. Request a customized market assessment for current figures.
 
-### B. Class A Industrial Real Estate Rents (USD / Sq. Ft. / Month NNN)
-- **Tijuana (Otay Mesa / El Florido / Pacifico)**: $0.75 – $1.05/sqft (vacancy < 2.3%).
-- **Mexicali**: $0.70 – $0.85/sqft.
-- **Monterrey (Apodaca / Santa Catarina)**: $0.65 – $0.85/sqft.
-- **Hermosillo / Saltillo**: $0.60 – $0.75/sqft.
-- **Querétaro**: $0.55 – $0.70/sqft.
-
-### C. Cross-Border Drayage & Logistics Lead Times
-- **Tijuana -> San Diego Commercial Ports of Entry (Otay Mesa)**: 20–45 minutes transit via FAST lanes.
-- **Mexicali -> Calexico, CA**: 60-minute commercial border transit.
-- **Hermosillo -> Nogales, AZ Commercial Crossing**: 180 miles (3.5 hours via Federal Highway 15D).
-- **Saltillo / Monterrey -> Laredo, TX (World Trade Bridge)**: 150–180 miles (3 to 3.5 hours via Highway 85).
+### B. Cross-Border Drayage & Logistics Transit (Typical Highway Distance / Target)
+- **Tijuana -> San Diego Commercial Ports of Entry (Otay Mesa)**: ~20–30 minutes highway distance (actual crossing wait times vary by lane and season).
+- **Mexicali -> Calexico, CA**: ~45–60 minutes commercial FAST-lane transit target.
+- **Hermosillo -> Nogales, AZ Commercial Crossing**: ~180 miles (~3–3.5 hours via Federal Highway 15D).
+- **Saltillo / Monterrey -> Laredo, TX (World Trade Bridge)**: ~150–180 miles (~3–3.5 hours via Highway 85).
 
 ---
 

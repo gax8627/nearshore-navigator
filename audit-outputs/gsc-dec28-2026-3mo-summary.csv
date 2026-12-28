@@ -1,0 +1,4 @@
+site,window,source,metric_type,segment,clicks,impressions,ctr_pct,avg_position,impressions_trend,priority,notes
+nearshorenavigator.com,3mo (ending 2026-12-28),Mila_Dec28_3mo_manual_report,site_total,All queries,40,7530,0.5,12.1,,P0,High-impression page-2 average; focus on CTR and moving shelter cluster into top 10
+nearshorenavigator.com,3mo (ending 2026-12-28),Mila_Dec28_3mo_manual_report,cluster,shelter queries,0,high (exact count not provided in summary),0.0,,,P0,Localized ES/EN CTR titles + meta descriptions + FAQ visibility updated on preview branch
+nearshorenavigator.com,3mo (ending 2026-12-28),Mila_Dec28_3mo_manual_report,cluster,parques industriales BC,4,27,14.8,,,P1,Top CTR winner; removed $0.65-$1.05/sqft from meta and trimmed title/description to SERP limits on preview branch

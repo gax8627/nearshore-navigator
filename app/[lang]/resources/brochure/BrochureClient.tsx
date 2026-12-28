@@ -150,7 +150,7 @@ export default function BrochureClient() {
                         <div>
                              <h5 className="font-bold text-gray-900 mb-2">{t('brochure.contact')}</h5>
                              <div className="flex items-center gap-2 text-gray-600 mb-1">
-                                <Phone className="w-4 h-4" /> +1 (619) 555-0123
+                                <Phone className="w-4 h-4" /> +52 664 123 7199
                              </div>
                              <div className="flex items-center gap-2 text-gray-600">
                                 <Mail className="w-4 h-4" /> denisse@nearshorenavigator.com

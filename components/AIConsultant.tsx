@@ -109,7 +109,7 @@ export function AIConsultant() {
                             </div>
                             <div className="flex items-center gap-2">
                                 <a 
-                                    href="https://wa.me/526643640203" 
+                                    href="https://wa.me/526641237199" 
                                     target="_blank" 
                                     rel="noopener noreferrer"
                                     className="p-2 min-w-[36px] min-h-[36px] flex items-center justify-center bg-green-600/20 text-green-400 rounded-lg hover:bg-green-600/30 transition-colors group relative"
