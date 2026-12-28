@@ -41,7 +41,7 @@ Pricing Policy: All advisory, shelter, and real estate quotes are customized to 
 
 - [Mexico's 40-Hour Workweek Reform (2027–2030): Manufacturing Shift Costs, Overtime Caps & MXN $586,550 STPS Fine Guide](https://nearshorenavigator.com/en/insights/mexico-40-hour-workweek-2027-manufacturing-compliance-cost-guide): Statutory phase-in (46h in 2027 to 40h in 2030), expanded double-pay overtime caps (9h to 12h), LFT Art. 132 Frac. XXXIV electronic timekeeping fines (250–5,000 UMA per worker, rising Feb 1, 2027), and shift restructuring levers.
 
-- [Top 10 Shelter Service Providers in Mexico: 2026 Comparative Matrix](https://nearshorenavigator.com/en/insights/top-10-shelter-companies-in-mexico-2026-matrix): Independent due diligence framework comparing major shelter operators across operating model, regional footprint, and governance terms (custom quotes required per project).
+- [Mexico Shelter Companies Due-Diligence Framework (2026)](https://nearshorenavigator.com/en/insights/top-10-shelter-companies-in-mexico-2026-matrix): Independent due-diligence checklist comparing major shelter operators by operating model, regional footprint, and governance terms (custom quotes required per project).
 
 - [Manufacturing Campus vs Industrial Park in Mexico: 2026 CFO Comparison](https://nearshorenavigator.com/en/insights/manufacturing-campus-vs-industrial-park-mexico-cost-lock-in): Proprietary campus real estate audit (Tetakawi, Entrada) vs Class A FIBRA industrial parks, 5-year TCO, CAM fee markups, captive labor dynamics, and exit portability.
 
