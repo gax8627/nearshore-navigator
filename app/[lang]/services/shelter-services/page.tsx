@@ -5,11 +5,26 @@ import { BASE_URL, INDEXABLE_LOCALES } from '@/app/constants/seo-config';
 
 export async function generateMetadata(props: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await props.params;
+  const canonical = `${BASE_URL}/${lang}/services/shelter-services`;
+  const title = lang === 'es'
+    ? 'Servicios Shelter en México y Baja California | IMMEX'
+    : 'Shelter Services in Mexico & Baja California | IMMEX';
+  const description = lang === 'es'
+    ? 'Compare servicios shelter en Tijuana y Mexicali: operación bajo IMMEX, sin entidad mexicana y modelo de lanzamiento en 90–120 días. Solicite asesoría.'
+    : 'Compare shelter services in Tijuana & Mexicali. Launch under an IMMEX umbrella without a Mexican entity (typical 90–120 days). Request an advisory call.';
+
   return {
-    title: 'Shelter Services Baja California | IMMEX & 90-Day Setup',
-    description: 'Baja California shelter services in Tijuana & Mexicali. IMMEX setup in as little as 90 days (project-dependent). Compare top shelter providers and understand the risks.',
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      url: canonical,
+      siteName: 'Nearshore Navigator',
+      type: 'website',
+    },
     alternates: {
-      canonical: `${BASE_URL}/${lang}/services/shelter-services`,
+      canonical,
       languages: Object.fromEntries([
         ...INDEXABLE_LOCALES.map(l => [l, `${BASE_URL}/${l}/services/shelter-services`]),
         ['x-default', `${BASE_URL}/en/services/shelter-services`]
