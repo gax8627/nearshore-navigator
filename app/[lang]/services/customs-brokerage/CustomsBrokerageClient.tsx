@@ -151,8 +151,8 @@ export default function CustomsBrokerageClient() {
       a: t('customsPage.faq2A') || "A Pedimento is the legal customs declaration submitted to Mexico's SAT (Servicio de Administración Tributaria) via VUCEM. A licensed Agente Aduanal classifies your items by tariff code (Fracción Arancelaria & NICO), calculates applicable duties or IMMEX exemptions, attaches digital invoices (COVE), and routes the shipment through border customs (such as Otay Mesa or Laredo) with electronic pre-clearance."
     },
     {
-      q: t('customsPage.faq3Q') || "Why are Annex 24 and Annex 31 inventory systems legally mandatory?",
-      a: t('customsPage.faq3A') || "Under Mexican tax law, IMMEX companies import raw materials temporarily without paying the 16% VAT. Annex 24 tracks raw material entry, BOM explosion, finished goods export, and legal residency periods (18 to 36 months). Annex 31 manages your VAT/IEPS credit balances with SAT. Failing to reconcile Annex 24/31 results in massive retroactive 16% VAT penalties and IMMEX suspension."
+      q: t('customsPage.faq3Q') || "Why are Annex 24 and Annex 30 inventory systems legally mandatory?",
+      a: t('customsPage.faq3A') || "Under Mexican tax law, IMMEX companies may import qualifying raw materials temporarily with deferred/credited 16% VAT under CIVA certification. Annex 24 tracks raw material entry, BOM explosion, finished goods export, and statutory residency periods. Annex 30 (formerly Annex 31) manages VAT/IEPS credit balances with SAT. Failing to reconcile Annex 24/30 can expose companies to retroactive VAT assessments and IMMEX suspension."
     },
     {
       q: t('customsPage.faq4Q') || "How does manufacturing in Mexico eliminate US Section 301 tariffs on Chinese goods?",
