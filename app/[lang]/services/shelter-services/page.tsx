@@ -118,10 +118,10 @@ export default async function ShelterServicesPage(props: { params: Promise<{ lan
             IMMEX Turnkey Operating Model
           </div>
           <h1 className="text-4xl md:text-5xl font-extrabold text-white tracking-tight">
-            Shelter Services in Baja California: Tijuana & Mexicali IMMEX Guide
+            Mexico Shelter Services Hub: Baja California &amp; National Corridors
           </h1>
           <div className="speakable-direct-answer p-6 bg-gray-900/90 border border-primary-500/30 rounded-xl text-gray-200 text-lg leading-relaxed">
-            Shelter services in Baja California provide US manufacturers with a legal turnkey umbrella to operate in Tijuana and Mexicali without forming a standalone Mexican entity. Operating under the shelter provider’s pre-approved IMMEX permit grants immediate 0% VAT exemptions on temporary imports and cuts market launch timelines to 30–90 days at a $7.84/hr fully burdened labor rate.
+            A shelter service in Mexico allows US manufacturers to operate under a vetted provider&apos;s IMMEX permit and HR infrastructure without forming a standalone Mexican entity. Typical onboarding runs 90–120 days (subject to facility readiness and hiring scope), while import VAT credit eligibility requires CIVA certification and Anexo 24/30 compliance.
           </div>
         </header>
 
@@ -145,23 +145,23 @@ export default async function ShelterServicesPage(props: { params: Promise<{ lan
               <tbody className="text-sm text-gray-300 divide-y divide-gray-800">
                 <tr>
                   <td className="p-4 font-semibold text-white">Time to First Production</td>
-                  <td className="p-4 text-emerald-400 font-semibold">30 – 90 Days</td>
+                  <td className="p-4 text-emerald-400 font-semibold">90 – 120 Days (Typical)</td>
                   <td className="p-4 text-rose-400">6 – 12 Months</td>
                 </tr>
                 <tr>
-                  <td className="p-4 font-semibold text-white">IMMEX Permit & VAT Exemption</td>
-                  <td className="p-4">Instant (Use Provider Umbrella)</td>
-                  <td className="p-4">Requires SAT Audit Approval</td>
+                  <td className="p-4 font-semibold text-white">IMMEX Permit &amp; VAT Credit Eligibility</td>
+                  <td className="p-4">Existing Provider Umbrella (Subject to SAT Compliance)</td>
+                  <td className="p-4">Direct Application &amp; SAT Approval</td>
                 </tr>
                 <tr>
-                  <td className="p-4 font-semibold text-white">Fully Burdened Labor Rate (2026)</td>
-                  <td className="p-4 font-semibold text-white">$7.84 / hour</td>
-                  <td className="p-4">$7.84 / hour + HR Overheads</td>
+                  <td className="p-4 font-semibold text-white">Fully Burdened Labor Structure</td>
+                  <td className="p-4 font-semibold text-white">Market Pass-Through + Contracted Fee</td>
+                  <td className="p-4">Direct Payroll + Internal HR Overhead</td>
                 </tr>
                 <tr>
                   <td className="p-4 font-semibold text-white">Corporate Permanent Establishment (PE) Risk</td>
-                  <td className="p-4 text-emerald-400 font-semibold">Eliminated (Safe Harbor Protection)</td>
-                  <td className="p-4 text-rose-400">Full Mexican Corporate Tax Liability</td>
+                  <td className="p-4 text-emerald-400 font-semibold">Structured for Safe Harbor (Counsel Review)</td>
+                  <td className="p-4 text-rose-400">Direct Mexican Corporate Tax Filing</td>
                 </tr>
                 <tr>
                   <td className="p-4 font-semibold text-white">Operational Control</td>
@@ -239,6 +239,38 @@ export default async function ShelterServicesPage(props: { params: Promise<{ lan
                 Benchmark Your Quote
               </a>
             </div>
+          </div>
+        </section>
+
+        {/* National Shelter Hub — Regional Corridor Directory */}
+        <section className="space-y-4">
+          <h2 className="text-2xl sm:text-3xl font-bold text-white">National Shelter Hub: Key Mexican Manufacturing Corridors</h2>
+          <p className="text-sm text-gray-300 leading-relaxed">
+            Evaluate regional labor tiers, industrial parks, and border logistics across Baja California and interior Mexico:
+          </p>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 text-sm">
+            {[
+              { name: 'Tijuana (Baja CA)', href: `/${lang}/locations/tijuana/master-guide` },
+              { name: 'Mexicali (Baja CA)', href: `/${lang}/locations/mexicali/shelter-services` },
+              { name: 'Parques Industriales BC', href: `/${lang}/services/industrial-real-estate-baja` },
+              { name: 'Ciudad Juárez (CHIH)', href: `/${lang}/locations/juarez` },
+              { name: 'Silao / Guanajuato', href: `/${lang}/locations/silao` },
+              { name: 'Monterrey (NL)', href: `/${lang}/locations/monterrey/shelter-services` },
+              { name: 'Saltillo (COAH)', href: `/${lang}/locations/saltillo/shelter-services` },
+              { name: 'Querétaro (QRO)', href: `/${lang}/locations/queretaro/shelter-services` },
+              { name: 'Hermosillo (SON)', href: `/${lang}/locations/hermosillo/shelter-services` },
+              { name: 'Guadalajara (JAL)', href: `/${lang}/locations/guadalajara` },
+              { name: 'Matamoros (TAMPS)', href: `/${lang}/locations/matamoros/shelter-services` },
+              { name: 'Due-Diligence Matrix', href: `/${lang}/insights/top-10-shelter-companies-in-mexico-2026-matrix` },
+            ].map((item) => (
+              <Link
+                key={item.name}
+                href={item.href}
+                className="p-3 rounded-xl bg-gray-900 border border-gray-800 hover:border-primary-500/60 text-gray-200 hover:text-white transition-colors font-medium text-center"
+              >
+                {item.name}
+              </Link>
+            ))}
           </div>
         </section>
 

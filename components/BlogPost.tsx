@@ -74,9 +74,14 @@ export function BlogPost({ post }: { post: BlogPostType }) {
             {/* Main Content Area */}
             <div className="lg:w-2/3">
                 <div className="bg-white dark:bg-gray-800 rounded-3xl p-5 sm:p-8 md:p-12 shadow-xl border border-gray-100 dark:border-gray-700">
-                    <p className="text-xl md:text-2xl text-gray-600 dark:text-gray-300 font-light leading-relaxed mb-8 border-l-4 border-primary-500 pl-6 italic speakable-summary speakable-direct-answer direct-answer-capsule">
+                    <p className="text-xl md:text-2xl text-gray-600 dark:text-gray-300 font-light leading-relaxed mb-5 border-l-4 border-primary-500 pl-6 italic speakable-summary speakable-direct-answer direct-answer-capsule">
                         {currentExcerpt}
                     </p>
+
+                    {/* Above-the-fold Independence & Compensation Disclosure */}
+                    <div className="mb-6 px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                      <strong className="text-slate-900 dark:text-white">Disclosure:</strong> Nearshore Navigator is an independent advisory and brokerage firm. We may receive referral or brokerage compensation from selected industrial parks or providers when introductions convert; this does not increase your quoted terms. We are not a law firm, Employer of Record, or licensed customs broker.
+                    </div>
 
                     {/* Above-the-fold Executive Consultation Hook (Visible in first 20s) */}
                     <div className="mb-10 p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-primary-950 via-slate-900 to-primary-900 text-white border border-primary-500/30 shadow-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">

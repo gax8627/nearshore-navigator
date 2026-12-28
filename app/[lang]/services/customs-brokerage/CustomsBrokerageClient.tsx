@@ -384,6 +384,19 @@ export default function CustomsBrokerageClient() {
                   <span className="font-bold text-sky-300 block mb-1">Virtual Pedimentos (V1, V5, V7)</span>
                   Enables zero-border freight transfers of raw materials and sub-assemblies between maquiladoras inside Mexico.
                 </div>
+                <div className="p-4 rounded-lg bg-blue-950/40 border border-blue-800/60 space-y-2">
+                  <span className="font-bold text-blue-300 block">PROSEC &amp; Rule 8 (Regla Octava) Readiness Checklist</span>
+                  <ul className="text-xs text-gray-300 space-y-1 list-disc pl-4">
+                    <li>Verify sector eligibility across Mexico&apos;s 24 PROSEC decrees</li>
+                    <li>Map 8-digit HTS / NICO inputs for Rule 8 (Heading 98.02) permits</li>
+                    <li>Model USMCA Art. 2.5 / Customs Law Art. 63-A duty-deferral exposure</li>
+                    <li>Confirm Anexo 24/30 discharge workflows before importing tooling</li>
+                  </ul>
+                  <div className="flex flex-wrap gap-3 pt-1 text-xs font-semibold">
+                    <a href="/en/insights/prosec-regla-octava-mexico-tariff-strategy-2026-2027" className="text-blue-400 hover:underline">Read PROSEC &amp; Rule 8 Guide &rarr;</a>
+                    <a href="/en/tools/usmca-rvc-calculator" className="text-emerald-400 hover:underline">Open USMCA RVC Estimator &rarr;</a>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
