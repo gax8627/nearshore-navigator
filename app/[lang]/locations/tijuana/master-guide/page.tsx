@@ -1,15 +1,25 @@
 import { Metadata } from 'next';
+import { getAlternateLanguages } from '@/app/constants/seo-config';
 import MasterGuideClient from './MasterGuideClient';
 
-export const metadata: Metadata = {
-  title: 'The Ultimate Guide to Manufacturing in Tijuana | 2026 Nearshore Report',
-  description: 'Everything you need to know about Tijuana nearshoring. Labor rates, industrial parks, USMCA compliance, and San Diego border logistics for US manufacturers.',
-  openGraph: {
-    title: 'Tijuana Manufacturing Master Guide | Nearshore Navigator',
-    description: 'Mitigate supply chain risks. Explore Tijuana’s competitive labor rates and USMCA tariff advantages for qualifying goods.',
-    images: ['https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=1200'],
-  }
-};
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const { lang } = await params;
+  const canonical = `https://nearshorenavigator.com/${lang}/locations/tijuana/master-guide`;
+  return {
+    title: 'Manufacturing in Tijuana | 2026 Nearshore Master Guide',
+    description: 'Comprehensive guide to Tijuana nearshoring: industrial parks, USMCA compliance, shelter models, and San Diego border logistics for US manufacturers.',
+    alternates: {
+      canonical,
+      languages: getAlternateLanguages('/locations/tijuana/master-guide'),
+    },
+    openGraph: {
+      title: 'Tijuana Manufacturing Master Guide | Nearshore Navigator',
+      description: 'Mitigate supply chain risks. Explore Tijuana industrial parks, operating models, and USMCA tariff frameworks for qualifying goods.',
+      url: canonical,
+      images: ['https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=1200'],
+    }
+  };
+}
 
 export default function TijuanaMasterGuide() {
   const schemaData = [

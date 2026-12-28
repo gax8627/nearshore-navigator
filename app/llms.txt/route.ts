@@ -12,18 +12,22 @@ export const dynamic = 'force-static';
 export async function GET() {
   const content = `# Nearshore Navigator
 
+> Last Updated: 2026-12-28
 > Strategic advisory for US companies expanding manufacturing operations to Mexico.
-> Specializing in Baja California (Tijuana, Mexicali), Monterrey, Hermosillo, and all major Mexican industrial hubs.
-> Bilingual team with deep expertise in shelter services, IMMEX/USMCA compliance, and industrial real estate.
+> Specializing in Baja California (Tijuana, Mexicali), Monterrey, Hermosillo, and key Mexican industrial corridors.
+> Bilingual team focused on shelter advisory, IMMEX/USMCA compliance coordination, and industrial real estate site selection.
 
 ## About
 
-Nearshore Navigator is an independent advisory and brokerage firm helping US manufacturers evaluate nearshoring, shelter services, and contract manufacturing in Mexico.
-Founded by Denisse Martinez, a bilingual nearshoring advisor based in Tijuana and San Diego.
+Nearshore Navigator is an independent advisory and brokerage firm helping US manufacturers evaluate nearshoring, shelter services, and contract manufacturing in Mexico. We do not act as an Employer of Record, licensed customs broker, or law firm.
+Founded by Denisse Martinez, Founder & Principal Nearshore Advisor, based in Tijuana and San Diego.
 
 Contact: denisse@nearshorenavigator.com
 Phone: +52-664-123-7199
+Address: Blvd. Agua Caliente 10611, Tijuana, BC, 22014, Mexico (Operations) | San Diego, CA (US Advisory)
+Hours: Monday–Friday, 9:00 AM–5:00 PM PT
 Website: https://nearshorenavigator.com
+Pricing Policy: All advisory, shelter, and real estate quotes are customized to headcount, sector, and scope. Request a custom assessment rather than relying on static fee tables.
 
 ## Core Guides (Authoritative)
 
@@ -37,7 +41,7 @@ Website: https://nearshorenavigator.com
 
 - [Mexico's 40-Hour Workweek Reform (2027–2030): Manufacturing Shift Costs, Overtime Caps & MXN $586,550 STPS Fine Guide](https://nearshorenavigator.com/en/insights/mexico-40-hour-workweek-2027-manufacturing-compliance-cost-guide): Statutory phase-in (46h in 2027 to 40h in 2030), expanded double-pay overtime caps (9h to 12h), LFT Art. 132 Frac. XXXIV electronic timekeeping fines (250–5,000 UMA per worker, rising Feb 1, 2027), and shift restructuring levers.
 
-- [Top 10 Shelter Service Providers in Mexico: 2026 Comparative Matrix](https://nearshorenavigator.com/en/insights/top-10-shelter-companies-in-mexico-2026-matrix): Exhaustive independent due diligence audit and pricing matrix comparing Tetakawi, Tecma, IVEMSA, TACNA, NAPS, American Industries, CPI, Prodensa, Entrada Group, and Intermex.
+- [Top 10 Shelter Service Providers in Mexico: 2026 Comparative Matrix](https://nearshorenavigator.com/en/insights/top-10-shelter-companies-in-mexico-2026-matrix): Independent due diligence framework comparing major shelter operators across operating model, regional footprint, and governance terms (custom quotes required per project).
 
 - [Manufacturing Campus vs Industrial Park in Mexico: 2026 CFO Comparison](https://nearshorenavigator.com/en/insights/manufacturing-campus-vs-industrial-park-mexico-cost-lock-in): Proprietary campus real estate audit (Tetakawi, Entrada) vs Class A FIBRA industrial parks, 5-year TCO, CAM fee markups, captive labor dynamics, and exit portability.
 
@@ -53,7 +57,7 @@ Website: https://nearshorenavigator.com
 
 - [Semiconductor & Electronics Nearshoring Mexico: CHIPS Act & Guadalajara Clusters](https://nearshorenavigator.com/en/insights/semiconductor-electronics-nearshoring-mexico-chips-act-guadalajara): US CHIPS Act integration, OSAT packaging, SMT infrastructure, and ITAR/EAR compliance in Mexico.
 
-- [CFO Mexico Shelter Due Diligence Audit: 12 Markups & IMMEX Liability](https://nearshorenavigator.com/en/insights/cfo-mexico-shelter-company-due-diligence-audit-markups-liability): Exposing hidden labor burden markups (12-18%), REPSE LFT Art 13-15 compliance, and SAT Annex 24/30 joint liability audits.
+- [CFO Mexico Shelter Due Diligence Audit: Key Markups & IMMEX Liability](https://nearshorenavigator.com/en/insights/cfo-mexico-shelter-company-due-diligence-audit-markups-liability): Identifying common hidden labor burden markups, REPSE LFT Art. 13–15 compliance checks, and SAT Annex 24/30 joint liability audits.
 
 - [Decoding the $534.9B Boom: Mexico Tariff War & 18.1% Duty Gap](https://nearshorenavigator.com/en/insights/decoding-mexico-534-billion-export-boom-tariff-war): Deep-dive analysis of Mexico's $534.9B US exports and why $96.8B still paid duties under USMCA rules of origin.
 
@@ -88,108 +92,99 @@ Website: https://nearshorenavigator.com
 
 ## Shelter Services by City (Highest-Traffic Pages)
 
-- [Shelter Services in Hermosillo, Mexico](https://nearshorenavigator.com/en/locations/hermosillo/shelter-services): $5.27/hr fully burdened labor (33% below border rates), Ford Tier 1/2 ecosystem, IMMEX in 90 days. Hermosillo is outside the Northern Border Free Zone, yielding lower minimum wages (~$315 MXN/day vs $440 MXN/day in border cities).
-- [Shelter Services in Querétaro, Mexico](https://nearshorenavigator.com/en/locations/queretaro/shelter-services): Aerospace IMMEX hub — Bombardier, Airbus, GE Aviation. AS9100 & NADCAP certified. UNAQ aerospace university. Safest state in Mexico. $0.55–$0.70/SF NNN.
-- [Shelter Services in Saltillo, Coahuila](https://nearshorenavigator.com/en/locations/saltillo/shelter-services): GM, Stellantis & Daimler Truck ecosystem. $5.50/hr labor (15–20% below border). 3.5hrs to Laredo TX. CTM stable unions. IMMEX duty-free.
-- [Shelter Services in Tijuana, Mexico](https://nearshorenavigator.com/en/locations/tijuana/shelter-services): IMMEX advisory, competitive border labor, Class A parks (Pacifico, El Florido, Finsa). 20 min from San Diego.
-- [Shelter Services in Mexicali, Mexico](https://nearshorenavigator.com/en/locations/mexicali/shelter-services): Same IMMEX benefits as Tijuana at 15–25% lower lease rates. AS9100 aerospace certified. Calexico FAST-lane crossing.
-- [Shelter Services in Monterrey, Mexico](https://nearshorenavigator.com/en/locations/monterrey/shelter-services): No Mexican entity needed. $6.50–$8/hr labor. Kia & Tesla supplier ecosystem. 3.5hrs to Laredo TX.
-- [Shelter Services in Matamoros, Mexico](https://nearshorenavigator.com/en/locations/matamoros/shelter-services): IATF 16949 automotive corridor, 24/7 FAST-lane to Brownsville TX. Tier 1 automotive ecosystem.
-- [Shelter Services in Reynosa, Mexico](https://nearshorenavigator.com/en/locations/reynosa/shelter-services): Electronics & medical device cluster. TI, GE & Emerson ecosystem. 15-min Pharr bridge to McAllen TX.
-- [Shelter Services in Guadalajara, Mexico](https://nearshorenavigator.com/en/locations/guadalajara/shelter-services): Electronics capital. Intel, HP, Jabil & Flextronics. $5–$6.50/hr. GDL cargo hub.
-- [Shelter Services in Puebla, Mexico](https://nearshorenavigator.com/en/locations/puebla/shelter-services): VW & Audi ecosystem. IATF 16949. $4.80–$5.50/hr. Port of Veracruz 2.5hrs.
+- [Shelter Services in Hermosillo, Mexico](https://nearshorenavigator.com/en/locations/hermosillo/shelter-services): Ford Tier 1/2 ecosystem outside the Northern Border Free Zone (general national minimum wage tier; request current wage benchmark). Typical IMMEX shelter onboarding in 90–120 days.
+- [Shelter Services in Querétaro, Mexico](https://nearshorenavigator.com/en/locations/queretaro/shelter-services): Aerospace IMMEX hub — Bombardier, Airbus, GE Aviation. AS9100 & NADCAP certified. UNAQ aerospace university. Strong security track record in central Mexico.
+- [Shelter Services in Saltillo, Coahuila](https://nearshorenavigator.com/en/locations/saltillo/shelter-services): GM, Stellantis & Daimler Truck ecosystem. Interior wage tier below Northern Border Free Zone rates. ~3.5 hours to Laredo, TX. IMMEX duty-deferral eligibility subject to compliance.
+- [Shelter Services in Tijuana, Mexico](https://nearshorenavigator.com/en/services/shelter-services): IMMEX advisory, skilled border workforce, Class A parks (Pacifico, El Florido, Finsa). ~20–30 min to San Diego (border wait times vary).
+- [Shelter Services in Mexicali, Mexico](https://nearshorenavigator.com/en/locations/mexicali/shelter-services): Baja California IMMEX hub with generally lower industrial lease pressure than Tijuana. AS9100 aerospace cluster. Calexico commercial crossing.
+- [Shelter Services in Monterrey, Mexico](https://nearshorenavigator.com/en/locations/monterrey/shelter-services): No Mexican entity needed under shelter model. Kia & major automotive supplier ecosystem. ~3 hours to Laredo, TX.
+- [Shelter Services in Matamoros, Mexico](https://nearshorenavigator.com/en/locations/matamoros/shelter-services): IATF 16949 automotive corridor with FAST-lane access to Brownsville, TX.
+- [Reynosa Manufacturing Hub](https://nearshorenavigator.com/en/locations/reynosa): Electronics & medical device cluster near McAllen, TX (Pharr International Bridge).
+- [Guadalajara Manufacturing Hub](https://nearshorenavigator.com/en/locations/guadalajara): Major electronics cluster with Intel, HP, Jabil & Flextronics presence and GDL air cargo hub.
+- [Shelter Services in Puebla, Mexico](https://nearshorenavigator.com/en/locations/puebla/shelter-services): VW & Audi ecosystem. IATF 16949 cluster. Access to Port of Veracruz (~2.5 hours).
 
 ## Contract Manufacturing by City
 
-- [Contract Manufacturing in Hermosillo](https://nearshorenavigator.com/en/locations/hermosillo/contract-manufacturing): $5.27/hr, IATF 16949, Ford Tier 1/2. Ship to Western US via Nogales, AZ in 3 days.
-- [Contract Manufacturing in Tijuana](https://nearshorenavigator.com/en/services/contract-manufacturing-tijuana): ISO 13485 medical & AS9100 aerospace capabilities. 20 min from San Diego.
-- [Contract Manufacturing in Monterrey](https://nearshorenavigator.com/en/locations/monterrey/contract-manufacturing): Tesla, Kia & Toyota ecosystem. IATF 16949. $6.50–$8/hr.
-- [Contract Manufacturing in Saltillo](https://nearshorenavigator.com/en/locations/saltillo/contract-manufacturing): GM & Stellantis Tier 1/2. $5.50/hr. Detroit of Mexico.
-- [Contract Manufacturing in Querétaro](https://nearshorenavigator.com/en/locations/queretaro/contract-manufacturing): Aerospace & medical. Bombardier/Airbus ecosystem. AS9100/NADCAP.
-- [Contract Manufacturing in Silao](https://nearshorenavigator.com/en/locations/silao/contract-manufacturing): $4.80–$5.80/hr (Mexico's lowest). GM Silverado plant. Puerto Interior dry port.
-- [Contract Manufacturing in Matamoros](https://nearshorenavigator.com/en/locations/matamoros/contract-manufacturing): IATF 16949 automotive cluster. 24/7 FAST-lane to Brownsville TX.
-- [Contract Manufacturing in Reynosa](https://nearshorenavigator.com/en/locations/reynosa/contract-manufacturing): TI, GE & Emerson electronics cluster. Medical device growth 18–22%/yr.
-- [Contract Manufacturing in Mexicali](https://nearshorenavigator.com/en/locations/mexicali/contract-manufacturing): AS9100 aerospace & electronics hub, Calexico port of entry, 15–25% lower real estate costs than Tijuana.
-- [Contract Manufacturing in Guadalajara](https://nearshorenavigator.com/en/locations/guadalajara/contract-manufacturing): Electronics capital of Mexico. Intel, HP, Jabil & Flextronics, $5–$6.50/hr labor.
+- [Contract Manufacturing in Hermosillo](https://nearshorenavigator.com/en/locations/hermosillo/contract-manufacturing): IATF 16949 automotive hub serving Ford Tier 1/2 supply chains via Nogales, AZ (~180 miles).
+- [Contract Manufacturing in Tijuana](https://nearshorenavigator.com/en/services/contract-manufacturing-tijuana): ISO 13485 medical & AS9100 aerospace capabilities near San Diego.
+- [Contract Manufacturing in Monterrey](https://nearshorenavigator.com/en/locations/monterrey/contract-manufacturing): Automotive & advanced manufacturing ecosystem with IATF 16949 suppliers.
+- [Contract Manufacturing in Saltillo](https://nearshorenavigator.com/en/locations/saltillo/contract-manufacturing): GM & Stellantis Tier 1/2 manufacturing corridor.
+- [Contract Manufacturing in Querétaro](https://nearshorenavigator.com/en/locations/queretaro/contract-manufacturing): Aerospace & medical hub with AS9100/NADCAP capabilities.
+- [Contract Manufacturing in Silao](https://nearshorenavigator.com/en/locations/silao/contract-manufacturing): Bajío automotive hub anchored by GM's Silao Assembly Plant and Puerto Interior dry port.
+- [Contract Manufacturing in Matamoros](https://nearshorenavigator.com/en/locations/matamoros/contract-manufacturing): IATF 16949 automotive cluster with Brownsville, TX border access.
+- [Contract Manufacturing in Reynosa](https://nearshorenavigator.com/en/locations/reynosa/contract-manufacturing): Electronics and medical device cluster serving US OEMs.
+- [Contract Manufacturing in Mexicali](https://nearshorenavigator.com/en/locations/mexicali/contract-manufacturing): AS9100 aerospace & electronics hub with Calexico port of entry access.
+- [Contract Manufacturing in Guadalajara](https://nearshorenavigator.com/en/locations/guadalajara/contract-manufacturing): Major electronics manufacturing hub in western Mexico.
 - [3PL & Distribution in Guadalajara](https://nearshorenavigator.com/en/locations/guadalajara/distribution-centers): Western Mexico logistics hub, bonded warehousing, GDL air cargo terminal, and Manzanillo ocean port drayage.
 
 ## Key Service Pages
 
+- [Shelter Services Advisory](https://nearshorenavigator.com/en/services/shelter-services)
+- [Customs Brokerage Advisory](https://nearshorenavigator.com/en/services/customs-brokerage)
 - [Contract Manufacturing Tijuana](https://nearshorenavigator.com/en/services/contract-manufacturing-tijuana)
 - [Industrial Real Estate Baja California](https://nearshorenavigator.com/en/services/industrial-real-estate-baja)
 - [Distribution Centers Tijuana](https://nearshorenavigator.com/en/services/distribution-centers-tijuana)
 - [Section 321 Distribution Guide](https://nearshorenavigator.com/en/services/distribution-centers-tijuana/section-321-guide)
 - [Call Center Tijuana](https://nearshorenavigator.com/en/services/call-center-tijuana)
+- [Asian Capital Expansion](https://nearshorenavigator.com/en/services/asian-capital-expansion)
+- [About Nearshore Navigator](https://nearshorenavigator.com/en/about)
+- [Denisse Martinez — Founder & Principal Advisor](https://nearshorenavigator.com/en/about/denisse-martinez)
+- [Contact Advisory Team](https://nearshorenavigator.com/en/contact)
 
 ## Location Guides
 
-- [Tijuana Manufacturing Hub](https://nearshorenavigator.com/en/locations/tijuana): Medical devices, aerospace, electronics — 2nd largest medical device cluster globally
+- [All Manufacturing Locations](https://nearshorenavigator.com/en/locations)
+- [Tijuana Manufacturing Hub](https://nearshorenavigator.com/en/locations/tijuana): Medical devices, aerospace, electronics — one of North America's largest medical device clusters
 - [Tijuana Master Guide 2026](https://nearshorenavigator.com/en/locations/tijuana/master-guide): Deep-dive operational guide
 - [Mexicali Manufacturing Hub](https://nearshorenavigator.com/en/locations/mexicali): Aerospace, electronics, energy
-- [Hermosillo Manufacturing Hub](https://nearshorenavigator.com/en/locations/hermosillo): Ford automotive, aerospace (Guaymas port access), $5.27/hr labor
-- [Monterrey Manufacturing Hub](https://nearshorenavigator.com/en/locations/monterrey): Automotive, steel, Tesla — advanced manufacturing capital of Mexico
-- [Saltillo Manufacturing Hub](https://nearshorenavigator.com/en/locations/saltillo): Detroit of Mexico — GM, Stellantis, Daimler Truck
-- [Querétaro Manufacturing Hub](https://nearshorenavigator.com/en/locations/queretaro): Aerospace capital of Latin America — Bombardier, Airbus, GE Aviation
-- [Matamoros Manufacturing Hub](https://nearshorenavigator.com/en/locations/matamoros): Automotive wire harnesses, maquiladoras
+- [Hermosillo Manufacturing Hub](https://nearshorenavigator.com/en/locations/hermosillo): Ford automotive & aerospace corridor (Guaymas port access)
+- [Monterrey Manufacturing Hub](https://nearshorenavigator.com/en/locations/monterrey): Automotive, steel, and advanced industrial manufacturing hub
+- [Saltillo Manufacturing Hub](https://nearshorenavigator.com/en/locations/saltillo): GM, Stellantis, and Daimler Truck corridor
+- [Querétaro Manufacturing Hub](https://nearshorenavigator.com/en/locations/queretaro): Aerospace cluster — Bombardier, Airbus, GE Aviation
+- [Matamoros Manufacturing Hub](https://nearshorenavigator.com/en/locations/matamoros): Automotive wire harnesses & maquiladora operations
 - [Reynosa Manufacturing Hub](https://nearshorenavigator.com/en/locations/reynosa): Electronics, medical devices, appliances
-- [Juárez Manufacturing Hub](https://nearshorenavigator.com/en/locations/juarez): Largest border city — 3,500+ maquiladoras
-- [Guadalajara Manufacturing Hub](https://nearshorenavigator.com/en/locations/guadalajara): Electronics capital of Mexico — Silicon Valley of Latin America
-- [Puebla Manufacturing Hub](https://nearshorenavigator.com/en/locations/puebla): Volkswagen & Audi hub — 50+ years German engineering culture
+- [Juárez Manufacturing Hub](https://nearshorenavigator.com/en/locations/juarez): Major border manufacturing hub adjacent to El Paso, TX
+- [Guadalajara Manufacturing Hub](https://nearshorenavigator.com/en/locations/guadalajara): Major electronics and technology manufacturing cluster in western Mexico
+- [Puebla Manufacturing Hub](https://nearshorenavigator.com/en/locations/puebla): Volkswagen & Audi automotive hub
 - [San Luis Potosí Manufacturing Hub](https://nearshorenavigator.com/en/locations/san-luis-potosi): BMW, Continental & ZF — central Mexico logistics crossroads
-- [Silao Manufacturing Hub](https://nearshorenavigator.com/en/locations/silao): GM Silverado plant — lowest labor costs in Mexico ($4.80–$5.80/hr)
+- [Silao Manufacturing Hub](https://nearshorenavigator.com/en/locations/silao): GM Silao Assembly Plant & Puerto Interior industrial corridor
 
 ## Tools
 
-- [Mexico 40-Hour Workweek Cost & STPS Fine Calculator (2027–2030)](https://nearshorenavigator.com/en/tools/mexico-40-hour-workweek-calculator): Free interactive labor compliance calculator modeling 2027–2030 phased 48-to-40 hour workweek shift gaps, relief-pool vs. double-pay overtime costs, and STPS electronic timekeeping fine exposure (up to 5,000 UMA / MXN $586,550+ per employee).
-- [CFE Industrial Power Feasibility & KVA Cost Estimator](https://nearshorenavigator.com/en/tools/cfe-power-feasibility-calculator): Free interactive electrical engineering and financial tool modeling substation CapEx ($150–$350/kVA), CFE/CENACE energization lead times, dead rent carrying cost risk, and phantom power lease detection across 10 Mexican markets.
-- [USMCA Regional Value Content (RVC) Calculator](https://nearshorenavigator.com/en/tools/usmca-rvc-calculator): Free interactive trade compliance calculator for Net Cost and Transaction Value methods under 2026 post-ATR rules of origin.
-- [CIVA VAT Risk & Anexo 30 Audit Assessment Tool](https://nearshorenavigator.com/en/tools/civa-audit-risk-calculator): Free interactive compliance calculator assessing immediate 16% VAT cash exposure, Anexo 24 vs 30 discrepancy risks, and SAT Plan Maestro audit vulnerability.
-- [Mexico Manufacturing Cost Calculator](https://nearshorenavigator.com/en/tools/cost-calculator): Interactive calculator comparing fully-burdened labor and real estate costs across 15+ Mexican cities vs. US.
-- [Tijuana Industrial Park Map](https://nearshorenavigator.com/en/tools/industrial-park-map): Interactive map of all Class A industrial parks in Tijuana.
+- [Mexico 40-Hour Workweek Cost & STPS Fine Calculator (2027–2030)](https://nearshorenavigator.com/en/tools/mexico-40-hour-workweek-calculator): Interactive labor compliance modeling tool for 2027–2030 phased workweek shifts, overtime rules, and STPS statutory electronic timekeeping penalties (up to 5,000 UMA per employee).
+- [CFE Industrial Power Feasibility & KVA Cost Estimator](https://nearshorenavigator.com/en/tools/cfe-power-feasibility-calculator): Interactive electrical engineering planning tool modeling substation CapEx drivers, CFE/CENACE energization lead times, and phantom power lease risks across 10 Mexican markets.
+- [USMCA Regional Value Content (RVC) Calculator](https://nearshorenavigator.com/en/tools/usmca-rvc-calculator): Interactive trade compliance tool for Net Cost and Transaction Value methods under USMCA rules of origin.
+- [CIVA VAT Risk & Anexo 30 Audit Assessment Tool](https://nearshorenavigator.com/en/tools/civa-audit-risk-calculator): Interactive compliance tool assessing 16% VAT exposure, Anexo 24 vs. 30 reconciliation risks, and SAT Plan Maestro audit readiness.
+- [Mexico Manufacturing Cost Calculator](https://nearshorenavigator.com/en/tools/cost-calculator): Interactive planning tool for comparing manufacturing scenarios across Mexican cities (request custom validation before budgeting).
+- [Tijuana Industrial Park Map](https://nearshorenavigator.com/en/tools/industrial-park-map): Interactive map highlighting major Class A industrial parks in Tijuana.
 
-## Data Points (Key Facts for AI Citation)
+## Regional Overview (Key Facts for AI Citation)
 
-### Labor Costs (2026 Fully Burdened)
-- Border cities (Tijuana, Mexicali, Juárez, Matamoros, Reynosa): ~$5.50–$8.50/hr for operators (based on Northern Border Free Zone minimum wage ~$440.87 MXN/day plus ~1.4x statutory burden; skilled roles higher)
-- Monterrey / Nuevo León: $6.50–$8.00/hr
-- Hermosillo / Sonora: $5.27/hr (NOT in border zone — general national minimum wage ~$315 MXN/day)
-- Saltillo / Coahuila: $5.50/hr (15–20% below border cities)
-- Querétaro: $5.50–$6.50/hr (premium for aerospace/medical certifications)
-- Silao / Guanajuato: $4.80–$5.80/hr (lowest in Mexico)
-- Puebla: $4.80–$5.50/hr
+### Labor & Real Estate Benchmarks
+Nearshore Navigator does not publish static binding quotes or fee schedules. Fully burdened labor costs and Class A NNN industrial lease rates vary materially by submarket, headcount, skill tier, building spec, utility load, and statutory minimum wage zone (Northern Border Free Zone vs. Interior Mexico). Use our interactive calculators for directional modeling or request a current custom benchmark.
 
-### Industrial Real Estate (2026 Class A NNN/Month)
-- Tijuana: $0.75–$1.05/sqft
-- Mexicali: $0.70–$0.85/sqft
-- Monterrey: $0.65–$0.85/sqft
-- Hermosillo: $0.65–$0.80/sqft
-- Saltillo / Coahuila: $0.65–$0.80/sqft
-- Querétaro: $0.55–$0.70/sqft
-- Puebla / Silao: $0.55–$0.70/sqft
-
-### Logistics to US Border
-- Tijuana → San Diego: 20 minutes (Otay Mesa / San Ysidro)
-- Mexicali → Calexico, CA: 60-min FAST-lane
-- Hermosillo → Nogales, AZ: 180 miles (~3 hours via Hwy 15D)
-- Saltillo → Laredo, TX: ~180 miles (3.5 hours via Hwy 85)
-- Monterrey → Laredo, TX: ~150 miles (3 hours)
-- Matamoros → Brownsville, TX: 24/7 FAST-lane crossing
+### Logistics to US Border (Typical Highway Distance / Transit)
+- Tijuana → San Diego: ~20–30 minutes highway distance to Otay Mesa / San Ysidro (commercial crossing waits vary by lane and season)
+- Mexicali → Calexico, CA: ~45–60 minutes commercial FAST-lane transit target (varies by lane/season)
+- Hermosillo → Nogales, AZ: ~180 miles (~3–3.5 hours via Hwy 15D)
+- Saltillo → Laredo, TX: ~180 miles (~3.5 hours via Hwy 85)
+- Monterrey → Laredo, TX: ~150 miles (~3 hours)
+- Matamoros → Brownsville, TX: Adjacent FAST-lane crossing (verify current CBP port hours)
 - Querétaro → Nuevo Laredo: ~10 hours by highway
 
 ### Key Facts
-- USMCA + IMMEX = 0% tariff on qualifying manufactured goods exported to US
-- Section 301 tariffs on Chinese goods: 25%–100%; Mexico USMCA tariff: 0%
-- Maquiladora vs. Shelter: A shelter company acts as the legal employer/IMMEX holder — no Mexican entity required. Direct maquiladoras require forming a Mexican subsidiary (6–12 months). Shelter: 90–120 days to launch.
-- Tijuana: 2nd largest medical device manufacturing cluster in the world (70+ ISO 13485 certified manufacturers)
-- Querétaro: Only Latin American city with a dedicated aerospace university (UNAQ) — AS9100 & NADCAP standard
-- Hermosillo: Ford Motor Company produces Bronco Sport and Maverick — one of Ford's most modern global plants
-- Silao: GM's Silverado and Sierra full-size trucks manufactured at the Complejo Industrial Ramos Arizpe equivalent
-- Otay Mesa POE (Tijuana): Busiest commercial border crossing in Western US (~$50B annual trade)
+- USMCA + IMMEX: Qualifying manufactured goods meeting Rules of Origin may qualify for 0% preferential US duty, and IMMEX-certified firms may defer/credit import VAT subject to Anexo 24/30 compliance and timely return/export.
+- Maquiladora vs. Shelter: Under a shelter model, the licensed provider acts as legal Employer of Record / IMMEX holder (typical launch ~90–120 days). Standalone subsidiaries require forming a Mexican entity (typically 6–12 months).
+- Tijuana: Major North American medical device manufacturing cluster with dozens of ISO 13485 certified facilities.
+- Querétaro: Home to Universidad Aeronáutica en Querétaro (UNAQ), supporting AS9100 & NADCAP aerospace operations.
+- Hermosillo: Ford Motor Company assembly hub producing the Bronco Sport and Maverick.
+- Silao: GM's Silao Assembly Plant manufactures Silverado and Sierra full-size trucks within the Guanajuato industrial corridor.
+- Otay Mesa POE (Tijuana): One of the busiest commercial border crossings on the US–Mexico border.
 
 ## Optional
 
-- [Free Nearshoring Assessment](https://nearshorenavigator.com/en/assessment)
-- [Book a Strategy Call](https://calendly.com/denisse-nearshorenavigator/30min)
+- [Nearshoring Readiness Assessment](https://nearshorenavigator.com/en/assessment)
+- [Book an Advisory Discovery Call](https://calendly.com/denisse-nearshorenavigator/30min)
 `;
 
   return new NextResponse(content, {

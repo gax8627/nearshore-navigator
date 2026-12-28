@@ -265,7 +265,7 @@ export function LeadForm({ title, subtitle, source, className, defaultMessage }:
                     <svg xmlns="http://www.w3.org/2000/svg" className="w-3 h-3" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/>
                     </svg>
-                    We'll respond within 24 hours. Your details are never shared or sold.
+                    We&apos;ll respond within 1 business day. Your details are used only to respond to your inquiry and coordinate requested introductions per our Privacy Policy.
                 </p>
 
                 <div className="pt-2 text-center border-t border-gray-100 dark:border-gray-800">

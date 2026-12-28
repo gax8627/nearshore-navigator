@@ -92,13 +92,13 @@ export default function ShelterClient() {
   ];
 
   const laborCostItems = [
-    { component: "Direct Base Hourly Wage", rate: "$4.55", share: "58.0%", note: "Skilled operator rate in Baja California border zone" },
-    { component: "IMSS Social Security & Health", rate: "$0.92", share: "11.7%", note: "Mandatory statutory healthcare & disability coverage" },
-    { component: "INFONAVIT (5%) & SAR Retirement (2%)", rate: "$0.36", share: "4.6%", note: "Federal housing fund and pension contributions" },
-    { component: "State Payroll Tax (ISN)", rate: "$0.19", share: "2.4%", note: "Baja California regional payroll tax (3.0-4.25%)" },
-    { component: "Statutory Christmas (Aguinaldo) & Vacation Premium", rate: "$0.52", share: "6.6%", note: "15 days Christmas bonus + 25% vacation bonus (LFT)" },
-    { component: "Fringe Benefits & Retention Perks", rate: "$0.70", share: "8.9%", note: "Food vouchers (vales), transport, cafeteria & punctuality bonus" },
-    { component: "Unbundled Shelter Admin Fee", rate: "$0.60", share: "7.7%", note: "Fixed transparent compliance & HR administration fee" },
+    { component: "Direct Base Hourly Wage", rate: "Market Benchmark", share: "Primary", note: "Varies by skill tier and Northern Border vs. Interior zone" },
+    { component: "IMSS Social Security & Health", rate: "Statutory Rate", share: "Mandatory", note: "Mandatory statutory healthcare & disability coverage" },
+    { component: "INFONAVIT (5%) & SAR Retirement (2%)", rate: "Statutory Rate", share: "Mandatory", note: "Federal housing fund and pension contributions" },
+    { component: "State Payroll Tax (ISN)", rate: "Regional Rate", share: "Mandatory", note: "Baja California state payroll tax (check current statutory rate)" },
+    { component: "Statutory Christmas (Aguinaldo) & Vacation Premium", rate: "LFT Statutory", share: "Mandatory", note: "Minimum 15 days Christmas bonus + 25% vacation bonus (LFT)" },
+    { component: "Fringe Benefits & Retention Perks", rate: "Custom Plan", share: "Optional", note: "Food vouchers (vales), transport, cafeteria & attendance perks" },
+    { component: "Shelter Admin Fee", rate: "Custom Quote", share: "Negotiated", note: "Contracted compliance & HR administration fee per project scope" },
   ];
 
   const comparisonRows = [
@@ -139,16 +139,16 @@ export default function ShelterClient() {
       contract: "Handled by OEM"
     },
     {
-      feature: "Article 182 LISR Safe Harbor PE Immunity",
-      unbundled: "Guaranteed Zero PE Risk",
-      bundled: "Guaranteed Zero PE Risk",
-      standalone: "N/A (Direct 30% ISR Corporate Tax)",
+      feature: "Article 182 LISR Safe Harbor PE Framework",
+      unbundled: "Structured for Safe Harbor Compliance",
+      bundled: "Structured for Safe Harbor Compliance",
+      standalone: "Direct Mexican Corporate Tax Filing",
       contract: "N/A (Vendor Tax Structure)"
     },
     {
       feature: "Labor Rate & Admin Fee Structure",
-      unbundled: "$7.84/hr Pass-Through + Flat Fee",
-      bundled: "$9.50–$12.50/hr Hidden Markups",
+      unbundled: "Pass-Through Cost + Contracted Fee",
+      bundled: "Bundled Administrative Rate (Quote Required)",
       standalone: "Direct Cost + In-House Overhead",
       contract: "Built-In Per-Unit Margin Markup",
       highlight: true
@@ -425,9 +425,9 @@ export default function ShelterClient() {
               <div className="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 mb-5">
                 <Scale className="w-6 h-6" />
               </div>
-              <h4 className="text-xl font-bold text-white mb-2">100% Pass-Through Pricing</h4>
+              <h4 className="text-xl font-bold text-white mb-2">Transparent Pass-Through Structure</h4>
               <p className="text-gray-400 text-sm leading-relaxed">
-                Pay actual local expenses—exact facility lease costs, true payroll, and statutory tax rates—plus a clear, fixed monthly shelter administrative fee per worker. No hidden 30% labor markups.
+                Separate actual local operating expenses—facility lease, payroll, and statutory taxes—from the shelter administrative fee defined in your project agreement. Request a customized proposal to compare structures.
               </p>
             </div>
 
@@ -435,9 +435,9 @@ export default function ShelterClient() {
               <div className="w-12 h-12 rounded-xl bg-teal-500/10 border border-teal-500/20 flex items-center justify-center text-teal-400 mb-5">
                 <ShieldCheck className="w-6 h-6" />
               </div>
-              <h4 className="text-xl font-bold text-white mb-2">Turnkey Tax Immunity</h4>
+              <h4 className="text-xl font-bold text-white mb-2">Structured Tax & Regulatory Framework</h4>
               <p className="text-gray-400 text-sm leading-relaxed">
-                Operate under an established IMMEX legal shelter shield. Enjoy Article 28-A LIVA 0% import VAT and complete Article 182 LISR Safe Harbor protection from day one without regulatory delays.
+                Operate under an established IMMEX shelter framework designed to support Article 28-A LIVA import VAT credit eligibility and Article 182 LISR Safe Harbor compliance, subject to qualified legal and tax review.
               </p>
             </div>
 
@@ -614,10 +614,10 @@ export default function ShelterClient() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="p-6 rounded-2xl bg-gray-950 border border-gray-800 space-y-3">
               <div className="flex items-center gap-2 text-teal-400 font-bold text-lg">
-                <Percent className="w-5 h-5" /> 100% Customs VAT Tax Credit
+                <Percent className="w-5 h-5" /> Customs VAT Tax Credit Eligibility
               </div>
               <p className="text-xs text-gray-300 leading-relaxed">
-                Under Article 28-A LIVA, foreign raw materials, components, tooling, machinery, and equipment temporarily imported into Mexico under IMMEX receive an instant 100% tax credit against the 16% VAT at border entry ports.
+                Under Article 28-A LIVA, certified IMMEX entities importing qualifying raw materials, components, tooling, machinery, and equipment temporarily may apply for a credit against the 16% import VAT, conditioned on timely Anexo 24/30 reconciliation and SAT compliance.
               </p>
             </div>
 

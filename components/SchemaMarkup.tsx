@@ -29,11 +29,7 @@ export default function SchemaMarkup() {
             "availableLanguage": ["English", "Spanish"]
         },
         "sameAs": [
-            "https://www.linkedin.com/company/nearshore-navigator",
-            "https://x.com/nearshorenav",
-            "https://twitter.com/nearshorenavigator",
-            "https://www.crunchbase.com/organization/nearshore-navigator",
-            "https://www.wikidata.org/wiki/Q125999000"
+            "https://www.linkedin.com/company/nearshore-navigator"
         ],
         "knowsAbout": [
             { "@type": "Thing", "name": "Nearshoring", "sameAs": "https://www.wikidata.org/wiki/Q854619" },
@@ -88,19 +84,6 @@ export default function SchemaMarkup() {
             "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
             "opens": "09:00",
             "closes": "17:00"
-        },
-        "priceRange": "$$$$",
-        "speakable": {
-            "@type": "SpeakableSpecification",
-            "cssSelector": [
-                ".speakable-direct-answer",
-                ".speakable-summary",
-                ".direct-answer-capsule",
-                ".faq-answer",
-                "#faq-direct-response",
-                "h1",
-                "h2"
-            ]
         }
     };
 
@@ -129,8 +112,7 @@ export default function SchemaMarkup() {
             "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
             "opens": "09:00",
             "closes": "17:00"
-        },
-        "priceRange": "$$$$"
+        }
     };
 
     const serviceSchema = {
@@ -207,7 +189,7 @@ export default function SchemaMarkup() {
         "@type": "Person",
         "@id": "https://nearshorenavigator.com/en/about/denisse-martinez#person",
         "name": "Denisse Martinez",
-        "jobTitle": "Senior Technical SEO, Trade Compliance & Nearshoring Strategy Director",
+        "jobTitle": "Founder & Principal Nearshore Advisor",
         "worksFor": {
             "@type": "Organization",
             "@id": "https://nearshorenavigator.com/#organization",
@@ -216,9 +198,7 @@ export default function SchemaMarkup() {
         "url": "https://nearshorenavigator.com/en/about/denisse-martinez",
         "image": "https://nearshorenavigator.com/images/denisse-martinez.jpg",
         "sameAs": [
-            "https://www.linkedin.com/in/denissemartinez",
-            "https://x.com/denisse_nearshore",
-            "https://www.crunchbase.com/person/denisse-martinez"
+            "https://www.linkedin.com/in/denissemartinez"
         ],
         "knowsAbout": [
             "USMCA Rules of Origin",
@@ -241,15 +221,8 @@ export default function SchemaMarkup() {
         "description": "Strategic advisory for US companies expanding manufacturing to Mexico. Shelter services, contract manufacturing, and industrial real estate in Baja California.",
         "publisher": {
             "@type": "Organization",
+            "@id": "https://nearshorenavigator.com/#organization",
             "name": "Nearshore Navigator"
-        },
-        "potentialAction": {
-            "@type": "SearchAction",
-            "target": {
-                "@type": "EntryPoint",
-                "urlTemplate": "https://nearshorenavigator.com/en/insights?q={search_term_string}"
-            },
-            "query-input": "required name=search_term_string"
         }
     };
 
@@ -351,12 +324,6 @@ export default function SchemaMarkup() {
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
             />
-            {isHomepage && (
-                <script
-                    type="application/ld+json"
-                    dangerouslySetInnerHTML={{ __html: JSON.stringify(homepageFaqSchema) }}
-                />
-            )}
         </>
     );
 }

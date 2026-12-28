@@ -32,7 +32,7 @@ const FLAGSHIP_BLOG_SLUGS = new Set([
 
 export default function sitemap(): MetadataRoute.Sitemap {
     const routes: MetadataRoute.Sitemap = [];
-    const lastModified = new Date('2026-11-23T00:00:00Z');
+    const lastModified = new Date('2026-12-28T00:00:00Z');
 
     const getAlternates = (path: string) => ({
         languages: Object.fromEntries([
@@ -47,6 +47,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const staticPaths = [
         '',
         '/locations',
+        '/locations/tijuana/master-guide',
+        '/market-pulse',
         '/services',
         '/about',
         '/about/denisse-martinez',

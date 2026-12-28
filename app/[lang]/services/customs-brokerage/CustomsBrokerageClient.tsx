@@ -41,10 +41,10 @@ export default function CustomsBrokerageClient() {
   };
 
   const stats = [
-    { value: t('customsPage.stat1Val') || "100%", label: t('customsPage.stat1Label') || "Pedimento & Annex 24 Audit Accuracy" },
-    { value: t('customsPage.stat2Val') || "25%", label: t('customsPage.stat2Label') || "Section 301 Tariff Savings on Chinese Components" },
-    { value: t('customsPage.stat3Val') || "0%", label: t('customsPage.stat3Label') || "USMCA Duty Rate on Qualified Goods" },
-    { value: t('customsPage.stat4Val') || "2-4 hrs", label: t('customsPage.stat4Label') || "Average Border Customs Clearance Time" },
+    { value: t('customsPage.stat1Val') || "Audit-Ready", label: t('customsPage.stat1Label') || "Pedimento & Annex 24/30 Reconciliation Focus" },
+    { value: t('customsPage.stat2Val') || "Sec. 301", label: t('customsPage.stat2Label') || "Substantial Transformation Strategy Review" },
+    { value: t('customsPage.stat3Val') || "0% Duty", label: t('customsPage.stat3Label') || "USMCA Rate for Qualifying Goods" },
+    { value: t('customsPage.stat4Val') || "FAST Lane", label: t('customsPage.stat4Label') || "Cross-Border Clearance (Wait Times Vary)" },
   ];
 
   const pillars = [
@@ -62,16 +62,16 @@ export default function CustomsBrokerageClient() {
       ]
     },
     {
-      id: "annex2431",
+      id: "annex2430",
       icon: <Database className="w-8 h-8 text-sky-400" />,
-      title: t('customsPage.pillar2Title') || "Annex 24 & 31 Digital Inventory Control",
-      desc: t('customsPage.pillar2Desc') || "Real-time SAT-synchronized inventory management to protect IMMEX tax exemptions and prevent retroactive VAT liabilities.",
-      badge: "Anexo 24 / Anexo 31 SCCC",
+      title: t('customsPage.pillar2Title') || "Annex 24 & 30 Digital Inventory Control",
+      desc: t('customsPage.pillar2Desc') || "SAT-aligned inventory reconciliation workflows to support IMMEX VAT credit eligibility and manage audit exposure.",
+      badge: "Anexo 24 / Anexo 30 SCCC",
       points: [
         t('customsPage.pillar2Point1') || "Anexo 24 Automated BOM Explosion & Temporal Residency Tracking (18/36 Months)",
-        t('customsPage.pillar2Point2') || "Anexo 31 SCCC Credit Balance Management & Automated VAT Certification Guard",
+        t('customsPage.pillar2Point2') || "Anexo 30 SCCC Credit Balance Management & VAT Certification Monitoring",
         t('customsPage.pillar2Point3') || "Virtual Pedimentos (V1, V5, V7) for In-Country Maquiladora Transfers",
-        t('customsPage.pillar2Point4') || "Quarterly Automated SAT Reconciliations & Discrepancy Audits"
+        t('customsPage.pillar2Point4') || "Periodic SAT Reconciliations & Discrepancy Reviews"
       ]
     },
     {
@@ -105,9 +105,9 @@ export default function CustomsBrokerageClient() {
   const comparisonRows = [
     {
       name: t('customsPage.compRow1Name') || "Brokerage Fee & Cost Structure",
-      unbundled: t('customsPage.compRow1Unbundled') || "Transparent per-pedimento fee ($150–$350 flat rate)",
-      shelter: t('customsPage.compRow1Shelter') || "Bundled 15-25% payroll/administrative markup",
-      inhouse: t('customsPage.compRow1InHouse') || "High fixed overhead ($180k+/yr for licensed AA team)"
+      unbundled: t('customsPage.compRow1Unbundled') || "Direct per-pedimento fee (custom quote)",
+      shelter: t('customsPage.compRow1Shelter') || "Bundled within shelter administrative agreement",
+      inhouse: t('customsPage.compRow1InHouse') || "Fixed internal staffing & licensing overhead"
     },
     {
       name: t('customsPage.compRow2Name') || "Agente Aduanal Direct Access",
@@ -116,7 +116,7 @@ export default function CustomsBrokerageClient() {
       inhouse: t('customsPage.compRow2InHouse') || "Direct, but limited to internal headcount bandwidth"
     },
     {
-      name: t('customsPage.compRow3Name') || "Annex 24 & 31 Control",
+      name: t('customsPage.compRow3Name') || "Annex 24 & 30 Control",
       unbundled: t('customsPage.compRow3Unbundled') || "Full company ownership & API integration to your ERP",
       shelter: t('customsPage.compRow3Shelter') || "Locked into shelter operator's proprietary system",
       inhouse: t('customsPage.compRow3InHouse') || "Full ownership, but requires expensive software licenses"
@@ -359,8 +359,8 @@ export default function CustomsBrokerageClient() {
               <div className="p-4 rounded-xl bg-gray-900 border border-gray-800 flex items-start gap-4">
                 <Award className="w-6 h-6 text-emerald-400 flex-shrink-0 mt-1" />
                 <div className="text-xs text-gray-300">
-                  <span className="font-bold text-white block mb-0.5">Audit-Proof Binding Rulings</span>
-                  Nearshore Navigator assists clients in filing formal U.S. Customs CBP Binding Rulings (HQ/NY Rulings) to guarantee Section 301 tariff elimination before production scale-up.
+                  <span className="font-bold text-white block mb-0.5">Coordinating Binding Ruling Reviews</span>
+                  Nearshore Navigator connects clients with licensed U.S. customs counsel to evaluate formal CBP Binding Rulings (HQ/NY Rulings) before scaling production. Final tariff treatment depends solely on CBP determinations.
                 </div>
               </div>
             </div>
@@ -368,7 +368,7 @@ export default function CustomsBrokerageClient() {
             <div className="p-8 rounded-2xl bg-gradient-to-br from-gray-900 to-gray-950 border border-gray-800 shadow-2xl space-y-6">
               <h3 className="text-xl font-bold text-white border-b border-gray-800 pb-3 flex items-center gap-2">
                 <Database className="w-5 h-5 text-sky-400" />
-                Annex 24 & Annex 31 Compliance Checklist
+                Annex 24 & Annex 30 Compliance Checklist
               </h3>
               
               <div className="space-y-4 text-sm">
@@ -377,8 +377,8 @@ export default function CustomsBrokerageClient() {
                   Tracks raw materials, components, and tooling. Monitored strictly against Article 108 of the Ley Aduanera (18-month standard / 36-month certified residency limit).
                 </div>
                 <div className="p-4 rounded-lg bg-gray-950/80 border border-gray-800">
-                  <span className="font-bold text-sky-300 block mb-1">Anexo 31: SCCC VAT Credit Balance</span>
-                  Automated weekly reconciliation with SAT to protect your 16% VAT exemption on temporal imports and prevent retroactive tax assessments.
+                  <span className="font-bold text-sky-300 block mb-1">Anexo 30 (formerly 31): SCCC VAT Credit Balance</span>
+                  Periodic reconciliation with SAT to support 16% VAT credit eligibility on temporal imports and monitor discrepancy risks.
                 </div>
                 <div className="p-4 rounded-lg bg-gray-950/80 border border-gray-800">
                   <span className="font-bold text-sky-300 block mb-1">Virtual Pedimentos (V1, V5, V7)</span>

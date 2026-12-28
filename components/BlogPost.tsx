@@ -119,6 +119,37 @@ export function BlogPost({ post }: { post: BlogPostType }) {
                       dangerouslySetInnerHTML={{ __html: currentContent }}
                     />
 
+                    {/* Visible FAQ Section aligned 1:1 with FAQPage JSON-LD schema */}
+                    {post.faqSchema && post.faqSchema.length > 0 && (
+                      <section className="mt-12 pt-8 border-t border-gray-200 dark:border-gray-700" aria-labelledby="article-faq-heading">
+                        <h2 id="article-faq-heading" className="text-2xl font-bold text-gray-900 dark:text-white mb-6">
+                          Frequently Asked Questions
+                        </h2>
+                        <div className="space-y-4">
+                          {post.faqSchema.map((item, idx) => (
+                            <details
+                              key={idx}
+                              className="group rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50/70 dark:bg-gray-900/40 p-5"
+                              open={idx === 0}
+                            >
+                              <summary className="cursor-pointer font-semibold text-gray-900 dark:text-white list-none flex items-center justify-between gap-4">
+                                <span>{item.q}</span>
+                                <span className="text-primary-500 text-lg leading-none shrink-0 group-open:rotate-45 transition-transform">+</span>
+                              </summary>
+                              <p className="mt-3 text-sm md:text-base text-gray-600 dark:text-gray-300 leading-relaxed faq-answer">
+                                {item.a}
+                              </p>
+                            </details>
+                          ))}
+                        </div>
+                      </section>
+                    )}
+
+                    {/* Global YMYL Advisory Notice */}
+                    <aside className="mt-10 p-5 rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/50 text-xs md:text-sm text-amber-950 dark:text-amber-100 leading-relaxed">
+                      <strong>Advisory Notice:</strong> This guide is provided for general informational purposes only and does not constitute legal, tax, accounting, or customs brokerage advice. Nearshore Navigator is an independent advisory and brokerage firm; we do not act as an Employer of Record, licensed customs broker (<em>Agente Aduanal</em>), or law firm. Always consult licensed counsel and qualified specialists before making operational, tax, or regulatory decisions. Any cost or timeline figures cited are directional benchmarks only — request a customized assessment for project-specific quotes.
+                    </aside>
+
                     {/* Strategic PageRank Funnel & Authority Pillar Silo */}
                     <div className="mt-12 p-8 bg-gradient-to-r from-gray-50 to-primary-50/30 dark:from-gray-800 dark:to-primary-950/20 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm">
                         <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3 flex items-center gap-2">

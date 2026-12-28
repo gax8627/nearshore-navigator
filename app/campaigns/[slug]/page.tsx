@@ -8,9 +8,9 @@ import { LeadForm } from '@/components/LeadForm';
 const campaignData: Record<string, { title: string; subtitle: string; heroImage: string; features: string[] }> = {
   'cnc-machining': {
     title: 'Precision CNC Machining in Mexico',
-    subtitle: 'Reduce costs by up to 40% while maintaining AS9100 and ISO 9001 quality standards. Find your ideal nearshore manufacturing partner today.',
+    subtitle: 'Evaluate precision machining in Mexico against AS9100 and ISO 9001 quality standards. Connect with vetted nearshore manufacturing partners.',
     heroImage: '/images/hero/factory-floor.webp',
-    features: ['Access to certified machinists', 'Same time-zone collaboration', 'IP Protection guarantees', 'Logistics and cross-border support']
+    features: ['Access to certified machinists', 'Same time-zone collaboration', 'Contractual IP protection frameworks', 'Logistics and cross-border support']
   },
   'medical-device': {
     title: 'Medical Device Manufacturing Nearshore',
@@ -26,7 +26,7 @@ const campaignData: Record<string, { title: string; subtitle: string; heroImage:
   },
   'nearshore-marketing': {
     title: 'Nearshore Marketing OS',
-    subtitle: 'Automate your B2B marketing engine with AI-driven lead enrichment, CRM routing, and LinkedIn content generation for a flat $3,450/month retainer.',
+    subtitle: 'Streamline your B2B marketing engine with AI-assisted lead enrichment, CRM routing, and LinkedIn content workflows. Custom retainer tailored to scope.',
     heroImage: '/images/hero/marketing_hero.webp',
     features: ['Automated CRM Routing', 'AI Lead Enrichment', 'Autonomous LinkedIn Content', 'Live Growth ROI Dashboards']
   }

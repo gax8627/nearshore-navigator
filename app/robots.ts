@@ -8,11 +8,12 @@ export default function robots(): MetadataRoute.Robots {
             {
                 userAgent: '*',
                 allow: '/',
-                disallow: ['/api/', '/_next/', '/admin/', '/_vercel/'],
+                disallow: ['/api/', '/_next/', '/admin/', '/*/admin/', '/campaigns/', '/dashboard/', '/_vercel/'],
             },
             {
                 userAgent: [
                     'GPTBot',
+                    'OAI-SearchBot',
                     'ChatGPT-User',
                     'PerplexityBot',
                     'ClaudeBot',
@@ -21,7 +22,7 @@ export default function robots(): MetadataRoute.Robots {
                     'cohere-ai',
                 ],
                 allow: '/',
-                disallow: ['/api/', '/_next/', '/admin/', '/_vercel/'],
+                disallow: ['/api/', '/_next/', '/admin/', '/*/admin/', '/campaigns/', '/dashboard/', '/_vercel/'],
             },
             {
                 userAgent: [

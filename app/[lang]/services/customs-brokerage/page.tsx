@@ -8,19 +8,19 @@ export async function generateMetadata(props: { params: Promise<{ lang: string }
   const dict = await getDictionary(lang);
 
   const title = lang === 'en'
-    ? 'Customs Brokerage & Trade Compliance Mexico | Pedimentos, Annex 24/31 & USMCA'
+    ? 'Customs Brokerage & Trade Compliance Mexico | Annex 24/30 & USMCA'
     : `${dict.customsPage?.heroTitle || 'Customs Brokerage & Trade Compliance'} ${dict.customsPage?.heroTitleHighlight || 'in Mexico'}`;
 
   const description = lang === 'en'
-    ? 'Standalone unbundled customs brokerage in Mexico: Pedimentos clearance, Annex 24/31 IMMEX digital inventory control, USMCA tariff mitigation & Section 301 China tariff elimination. Direct Agente Aduanal access.'
-    : dict.customsPage?.heroSubtitle || 'Customs brokerage and cross-border trade compliance services in Mexico.';
+    ? 'Standalone unbundled customs brokerage advisory in Mexico: Pedimentos coordination, Annex 24/30 IMMEX inventory tracking, USMCA qualification, and Section 301 strategy.'
+    : dict.customsPage?.heroSubtitle || 'Customs brokerage and cross-border trade compliance advisory in Mexico.';
 
   return {
     title,
     description,
     openGraph: {
       title: 'Customs Brokerage & Cross-Border Trade Compliance Mexico | Nearshore Navigator',
-      description: 'Pedimentos clearance, Annex 24/31 digital inventory tracking, USMCA tariff mitigation, and Section 301 China tariff elimination.',
+      description: 'Pedimentos coordination, Annex 24/30 digital inventory tracking, USMCA origin frameworks, and Section 301 compliance strategy.',
       url: `${BASE_URL}/${lang}/services/customs-brokerage`,
       siteName: 'Nearshore Navigator',
       type: 'website',
@@ -59,11 +59,11 @@ export default async function CustomsBrokeragePage(props: { params: Promise<{ la
         { "@type": "Country", "name": "Mexico", "identifier": "MX" },
         { "@type": "State", "name": "Baja California" },
         { "@type": "City", "name": "Tijuana" },
-        { "@type": "City", "name": "Mexicali font-bold" },
+        { "@type": "City", "name": "Mexicali" },
         { "@type": "City", "name": "Ciudad Juarez" },
         { "@type": "City", "name": "Monterrey" }
       ],
-      "description": "Standalone unbundled customs brokerage advisory in Mexico: Pedimentos clearance, Annex 24/31 IMMEX digital inventory control, USMCA tariff mitigation, and Section 301 China tariff elimination.",
+      "description": "Standalone unbundled customs brokerage advisory in Mexico: Pedimentos coordination, Annex 24/30 IMMEX digital inventory control, USMCA origin qualification, and Section 301 compliance strategy.",
       "offers": {
         "@type": "Offer",
         "url": `${BASE_URL}/${lang}/services/customs-brokerage`
@@ -73,9 +73,9 @@ export default async function CustomsBrokeragePage(props: { params: Promise<{ la
         "name": "Customs & Trade Compliance Services",
         "itemListElement": [
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Pedimentos de Importación & Exportación Processing" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Anexo 24 & Anexo 31 Digital Inventory Control" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Anexo 24 & Anexo 30 Digital Inventory Control" } },
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "USMCA (T-MEC) Rules of Origin Qualification & Certificates" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Section 301 Tariff Elimination via Substantial Transformation" } }
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Section 301 Tariff Strategy via Substantial Transformation" } }
         ]
       }
     },
@@ -88,7 +88,7 @@ export default async function CustomsBrokeragePage(props: { params: Promise<{ la
           "name": "What is standalone unbundled customs brokerage in Mexico?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Standalone unbundled customs brokerage allows US companies to contract directly with licensed Mexican Agentes Aduanales and trade compliance experts without being forced to buy full-scope shelter administrative packages. You pay only for customs clearance, maintain full ownership of your Pedimentos and Annex 24/31 inventory software, and eliminate 15-25% shelter markups."
+            "text": "Standalone unbundled customs brokerage allows US companies to contract directly with licensed Mexican Agentes Aduanales and trade compliance experts without bundling full-scope shelter administrative packages. Companies maintain direct visibility into Pedimentos and Annex 24/30 inventory controls with customized fee structures."
           }
         },
         {
@@ -101,18 +101,18 @@ export default async function CustomsBrokeragePage(props: { params: Promise<{ la
         },
         {
           "@type": "Question",
-          "name": "Why are Annex 24 and Annex 31 inventory systems legally mandatory?",
+          "name": "Why are Annex 24 and Annex 30 inventory systems legally mandatory?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Under Mexican tax law, IMMEX companies import raw materials temporarily without paying the 16% VAT. Annex 24 tracks raw material entry, BOM explosion, finished goods export, and legal residency periods (18 to 36 months). Annex 31 manages your VAT/IEPS credit balances with SAT. Failing to reconcile Annex 24/31 results in massive retroactive 16% VAT penalties and IMMEX suspension."
+            "text": "Under Mexican tax law, IMMEX companies may import qualifying raw materials temporarily with deferred/credited 16% VAT under CIVA certification. Annex 24 tracks raw material entry, BOM explosion, finished goods export, and statutory residency periods. Annex 30 (formerly Annex 31) manages VAT/IEPS credit balances with SAT. Failing to reconcile Annex 24/30 can expose companies to retroactive VAT assessments and IMMEX suspension."
           }
         },
         {
           "@type": "Question",
-          "name": "How does manufacturing in Mexico eliminate US Section 301 tariffs on Chinese goods?",
+          "name": "How can manufacturing in Mexico affect US Section 301 tariffs on Chinese inputs?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Under U.S. Customs Substantial Transformation regulations (19 CFR § 134.1 / 19 U.S.C. § 1304), when Chinese raw materials or components undergo substantial processing, assembly, or manufacturing in Mexico under IMMEX, they transform into a new commercial product with a distinct name, character, and use. The country of origin becomes Mexico, legally eliminating the 25% Section 301 Chinese tariff upon entry into the United States."
+            "text": "Under U.S. Customs Substantial Transformation regulations (19 CFR § 134.1 / 19 U.S.C. § 1304), when foreign raw materials or components undergo qualifying substantial processing in Mexico, the country of origin may shift to Mexico. Eligibility depends on CBP rules, binding rulings, and product-specific tariffs, so consult licensed US customs counsel before relying on duty changes."
           }
         },
         {

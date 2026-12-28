@@ -1,12 +1,26 @@
 import { Metadata } from "next";
+import { getAlternateLanguages } from "@/app/constants/seo-config";
 import { getDictionary } from "@/app/i18n/get-dictionary";
 import { MarketPulseNewsroom } from "@/components/MarketPulseNewsroom";
 import { SectionTitle } from "@/components/SectionTitle";
 
-export const metadata: Metadata = {
-  title: "Market Pulse Newsroom | Nearshore Navigator",
-  description: "Autonomous geopolitical trade alerts and manufacturing impact analysis for Mexico operations.",
-};
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const { lang } = await params;
+  const canonical = `https://nearshorenavigator.com/${lang}/market-pulse`;
+  return {
+    title: "Market Pulse Newsroom | Nearshore Navigator",
+    description: "Geopolitical trade alerts and manufacturing impact analysis for Mexico nearshoring operations.",
+    alternates: {
+      canonical,
+      languages: getAlternateLanguages('/market-pulse'),
+    },
+    openGraph: {
+      title: "Market Pulse Newsroom | Nearshore Navigator",
+      description: "Geopolitical trade alerts and manufacturing impact analysis for Mexico nearshoring operations.",
+      url: canonical,
+    },
+  };
+}
 
 export default async function MarketPulsePage(props: { params: Promise<{ lang: string }> }) {
   const { lang } = await props.params;

@@ -31,7 +31,7 @@ export default async function DenisseBioPage({ params }: Props) {
     "@type": "Person",
     "name": "Denisse Martinez",
     "jobTitle": "Founder & Principal Nearshore Advisor",
-    "url": "https://nearshorenavigator.com/about/denisse-martinez",
+    "url": `https://nearshorenavigator.com/${lang}/about/denisse-martinez`,
     "image": "https://nearshorenavigator.com/images/denisse-martinez.jpg",
     "sameAs": [
       "https://www.linkedin.com/in/denissemartinez"
