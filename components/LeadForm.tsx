@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useId } from "react";
 import { Button } from "@/components/Button";
 import { motion } from "framer-motion";
 import { useLanguage } from "@/app/context/LanguageContext";
@@ -22,6 +22,7 @@ export function LeadForm({ title, subtitle, source, className, defaultMessage }:
     const [turnstileFailed, setTurnstileFailed] = useState(false);
     const [message, setMessage] = useState<string>(defaultMessage || "");
     const [messageTouched, setMessageTouched] = useState(false);
+    const fieldId = useId();
     const { t } = useLanguage();
 
     useEffect(() => {
@@ -142,10 +143,10 @@ export function LeadForm({ title, subtitle, source, className, defaultMessage }:
                 </div>
 
                 <div>
-                    <label htmlFor="name" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{t('form.name')}</label>
+                    <label htmlFor={`${fieldId}-name`} className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{t('form.name')}</label>
                     <input
                         type="text"
-                        id="name"
+                        id={`${fieldId}-name`}
                         name="name"
                         required
                         className="w-full px-4 py-3 text-base md:text-sm rounded-lg bg-white/50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white focus:border-primary-500 focus:ring-2 focus:ring-primary-200 dark:focus:ring-primary-800 outline-none transition-all"
@@ -154,10 +155,10 @@ export function LeadForm({ title, subtitle, source, className, defaultMessage }:
                 </div>
 
                 <div>
-                    <label htmlFor="company" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{t('form.company')}</label>
+                    <label htmlFor={`${fieldId}-company`} className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{t('form.company')}</label>
                     <input
                         type="text"
-                        id="company"
+                        id={`${fieldId}-company`}
                         name="company"
                         className="w-full px-4 py-3 text-base md:text-sm rounded-lg bg-white/50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white focus:border-primary-500 focus:ring-2 focus:ring-primary-200 dark:focus:ring-primary-800 outline-none transition-all"
                         placeholder={t('form.company_placeholder')}
@@ -165,10 +166,10 @@ export function LeadForm({ title, subtitle, source, className, defaultMessage }:
                 </div>
 
                 <div>
-                    <label htmlFor="email" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{t('form.email')}</label>
+                    <label htmlFor={`${fieldId}-email`} className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{t('form.email')}</label>
                     <input
                         type="email"
-                        id="email"
+                        id={`${fieldId}-email`}
                         name="email"
                         required
                         className="w-full px-4 py-3 text-base md:text-sm rounded-lg bg-white/50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white focus:border-primary-500 focus:ring-2 focus:ring-primary-200 dark:focus:ring-primary-800 outline-none transition-all"
@@ -177,10 +178,10 @@ export function LeadForm({ title, subtitle, source, className, defaultMessage }:
                 </div>
 
                 <div>
-                    <label htmlFor="phone" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{t('form.phone')}</label>
+                    <label htmlFor={`${fieldId}-phone`} className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{t('form.phone')}</label>
                     <input
                         type="tel"
-                        id="phone"
+                        id={`${fieldId}-phone`}
                         name="phone"
                         className="w-full px-4 py-3 text-base md:text-sm rounded-lg bg-white/50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white focus:border-primary-500 focus:ring-2 focus:ring-primary-200 dark:focus:ring-primary-800 outline-none transition-all"
                         placeholder={t('form.phone_placeholder')}
@@ -188,9 +189,9 @@ export function LeadForm({ title, subtitle, source, className, defaultMessage }:
                 </div>
 
                 <div>
-                    <label htmlFor="message" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{t('form.message')}</label>
+                    <label htmlFor={`${fieldId}-message`} className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{t('form.message')}</label>
                     <textarea
-                        id="message"
+                        id={`${fieldId}-message`}
                         name="message"
                         rows={3}
                         value={message}

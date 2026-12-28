@@ -90,7 +90,7 @@ export default async function ShelterServicesPage(props: { params: Promise<{ lan
             "name": "How quickly can a shelter program launch in Tijuana or Mexicali?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Shelter programs launch in 30 to 90 days because the shelter provider's pre-approved IMMEX permit, IVA/IEPS tax certification, and customs authorizations eliminate the 6 to 12-month wait required for a standalone Mexican entity."
+              "text": "Typical shelter onboarding runs 90 to 120 days depending on facility readiness, equipment installation, and hiring scope, avoiding the longer wait to incorporate and certify a standalone Mexican entity."
             }
           },
           {
@@ -242,17 +242,43 @@ export default async function ShelterServicesPage(props: { params: Promise<{ lan
           </div>
         </section>
 
+        <section className="space-y-4">
+          <h2 className="text-2xl sm:text-3xl font-bold text-white">Frequently Asked Questions</h2>
+          <div className="space-y-3">
+            <details className="rounded-xl bg-gray-900 border border-gray-800 p-5" open>
+              <summary className="cursor-pointer font-semibold text-white">What is a shelter service in Mexico?</summary>
+              <p className="mt-2 text-sm text-gray-300 leading-relaxed faq-answer">
+                A shelter service is a legal operating framework where a Mexican shelter provider acts as the legal employer and holder of the IMMEX permit. The foreign manufacturer retains 100% operational control over production while the shelter provider handles HR, payroll, customs, and fiscal compliance.
+              </p>
+            </details>
+            <details className="rounded-xl bg-gray-900 border border-gray-800 p-5">
+              <summary className="cursor-pointer font-semibold text-white">How quickly can a shelter program launch in Tijuana or Mexicali?</summary>
+              <p className="mt-2 text-sm text-gray-300 leading-relaxed faq-answer">
+                Typical shelter onboarding runs 90 to 120 days depending on facility readiness, equipment installation, and hiring scope, avoiding the longer wait to incorporate and certify a standalone Mexican entity.
+              </p>
+            </details>
+          </div>
+        </section>
+
         <section className="bg-primary-950/40 border border-primary-500/30 rounded-2xl p-8 text-center space-y-6">
           <h2 className="text-3xl font-bold text-white">
-            Calculate Your Baja California Shelter Savings
+            Compare Baja California Shelter Proposals
           </h2>
           <p className="text-gray-300 max-w-2xl mx-auto">
-            Compare fully burdened labor, industrial lease rates, and IMMEX duty savings for your headcount with our real-time interactive financial modeler.
+            Model directional operating trade-offs with our interactive planner or book a 30-minute discovery briefing with Denisse Martinez.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
+            <a
+              href="https://calendly.com/denisse-nearshorenavigator/30min?utm_source=shelter_services_cta&utm_campaign=book_a_call"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-auto text-center px-8 py-3.5 bg-primary-600 hover:bg-primary-500 text-white font-bold rounded-lg transition-all shadow-lg shadow-primary-600/20"
+            >
+              Book a 30-Min Discovery Call
+            </a>
             <Link
               href={`/${lang}/tools/cost-calculator`}
-              className="w-full sm:w-auto text-center px-8 py-3.5 bg-primary-600 hover:bg-primary-500 text-white font-bold rounded-lg transition-all shadow-lg shadow-primary-600/20"
+              className="w-full sm:w-auto text-center px-8 py-3.5 bg-gray-800 hover:bg-gray-700 text-white font-semibold rounded-lg border border-gray-700 transition-all"
             >
               Launch Landed Cost Calculator
             </Link>

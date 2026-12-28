@@ -45,7 +45,7 @@ export const LOCATIONS: Location[] = [
     name: "Tijuana",
     state: "Baja California",
     country: "Mexico",
-    description: "Set up 20 mins from San Diego. Eliminate China tariffs instantly with $7.84/hr fully burdened labor and 2-hour US freight.",
+    description: "Evaluate Tijuana operations ~20–30 min from San Diego: industrial parks, IMMEX shelter options, and USMCA tariff frameworks. Request a custom quote.",
     image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=2600",
     stats: {
       population: "2.2 Million",
@@ -247,7 +247,7 @@ export const LOCATIONS: Location[] = [
       "shelter-services": {
         title: "How Shelter Services Work in Mexicali",
         seoTitle: "Shelter Services in Mexicali, Mexico | IMMEX 2026",
-        seoDescription: "Mexicali shelter: same IMMEX benefits as Tijuana, 15–25% lower lease rates, AS9100 certified, $300–500/emp/mo, Calexico FAST-lane. Free consultation.",
+        seoDescription: "Compare Mexicali shelter services under IMMEX with AS9100 aerospace cluster access and Calexico FAST-lane transit. Request an advisory briefing.",
         content: [
           "Mexicali offers a compelling alternative to Tijuana for companies seeking Baja California's nearshoring advantages with a distinctly different operational profile. While Tijuana has the largest concentration of shelter operators in Mexico, Mexicali's shelter ecosystem has been growing steadily, attracting operators who recognize that many US manufacturers prefer the city's lower cost structure, less contested labor market, and faster border crossing times. For companies evaluating their first shelter operation in Mexico, Mexicali represents the 'smart alternative' — delivering the same IMMEX legal framework and USMCA duty-free benefits as Tijuana, but with several structural cost advantages.",
 

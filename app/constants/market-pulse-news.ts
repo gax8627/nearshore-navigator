@@ -32,7 +32,7 @@ export const MARKET_ALERTS: MarketAlert[] = [
       "juarez",
       "matamoros"
     ],
-    "summary": "The July 2026 USMCA joint review is imminent, with talks expected to tighten China-content thresholds and add new enforcement mechanisms. USMCA-qualifying goods remain exempt from the 10% Section 122 surcharge that replaced the 25% IEEPA tariff in February 2026. USMCA utilization rates have surged from ~45% in early 2025 to 85% by January 2026, underscoring the agreement's growing importance to manufacturers."
+    "summary": "Following the July 2026 USMCA joint review cycle, manufacturers are monitoring tighter North American rules-of-origin thresholds and enforcement mechanisms. USMCA-qualifying goods continue to receive preferential tariff treatment when documentation meets CBP requirements. Review current origin documentation with licensed customs counsel."
   },
   {
     "id": "mexico-labor-cost-update",
@@ -50,7 +50,7 @@ export const MARKET_ALERTS: MarketAlert[] = [
       "juarez",
       "monterrey"
     ],
-    "summary": "Mexico's 2026 daily minimum wage is MXN $315.04 (general zone) and MXN $440.87 (Northern Border Free Zone). Fully loaded production-operator costs run $2.50–$4.70/hr USD — an 78–85% savings versus U.S. equivalents — but manufacturers must budget for a 35–42% mandatory burden (IMSS, INFONAVIT, SAR). A constitutional reform enacted March 3, 2026 reduces the standard workweek from 48 to 40 hours, adding further cost pressure."
+    "summary": "Mexico's 2026 statutory daily minimum wages are MXN $315.04 (general zone) and MXN $440.87 (Northern Border Free Zone), per CONASAMI. Fully loaded manufacturing labor costs vary significantly by role, region, and mandatory statutory benefits (IMSS, INFONAVIT, SAR, aguinaldo, PTU), alongside phased 48-to-40 hour workweek reform planning. Request a current regional benchmark for budgeting."
   },
   {
     "id": "baja-california-industrial-market",
