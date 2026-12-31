@@ -1,6 +1,15 @@
 import { NextResponse } from 'next/server';
+import crypto from 'node:crypto';
 import { inngest } from '@/lib/inngest/client';
 import { classifyReplyIntent } from '@/lib/agents/intent-classifier';
+
+function verifyWebhookSecret(provided: string | null, expected: string): boolean {
+  if (!provided) return false;
+  const a = Buffer.from(provided);
+  const b = Buffer.from(expected);
+  if (a.length !== b.length) return false;
+  return crypto.timingSafeEqual(a, b);
+}
 
 export async function POST(req: Request) {
   try {
@@ -13,7 +22,7 @@ export async function POST(req: Request) {
     }
     if (webhookSecret) {
       const signature = req.headers.get('x-brevo-signature') || req.headers.get('x-sib-signature');
-      if (!signature || signature !== webhookSecret) {
+      if (!verifyWebhookSecret(signature, webhookSecret)) {
         console.warn('[Brevo webhook] Invalid or missing signature — rejecting request');
         return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
       }
@@ -101,7 +110,7 @@ Denisse`;
               sender: { email: 'denisse@nearshorenavigator.com', name: 'Denisse Martinez' },
               to: [{ email }],
               subject: `Re: ${event.subject || 'Meeting Request'}`,
-              htmlContent: `<div style="font-family: sans-serif; font-size: 14px; color: #000;">${autoReplyText.replace(/\\n/g, '<br>')}</div>`,
+              htmlContent: `<div style="font-family: sans-serif; font-size: 14px; color: #000;">${autoReplyText.replace(/\n/g, '<br>')}</div>`,
             });
             console.log(`[Reply Handler] Sent automated Calendly link to ${email}`);
         } else if (classification.intent === 'UNSUBSCRIBE') {
